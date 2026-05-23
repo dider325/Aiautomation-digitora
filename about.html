@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<!--
+=======================================================================
+  DIGITORA — AI Workflow Automation Platform
+  About Page (about.html)
+=======================================================================
+  Version    : 1.0.0
+  Description: Company about page — mission, story, team, values, stats
+
+  SECTIONS
+  --------
+  1. Navigation   — Same fixed nav as homepage
+  2. Hero         — Mission statement with animated background
+  3. Story        — Company origin with vertical timeline
+  4. Values       — 6 core values in bento grid
+  5. Team         — 8 team member cards
+  6. Stats        — Company numbers (employees, countries, etc.)
+  7. CTA          — Join the team / get started
+
+  SHARED WITH HOMEPAGE
+  --------------------
+  - Same CSS variable system (tokens)
+  - Same fonts: Bricolage Grotesque + Plus Jakarta Sans
+  - Same dark/light mode toggle
+  - Same nav, footer
+  - Same reveal animations (IntersectionObserver)
+=======================================================================
+-->
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>About Us — Digitora</title>
+
+<!-- Google Fonts: Bricolage Grotesque (headings) + Plus Jakarta Sans (body) -->
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&display=swap" rel="stylesheet"/>
+
+<!-- GSAP for scroll animations -->
+  <link rel="stylesheet" href="assets/css/about.css"/>
+</head>
+<body>
+
+<!-- ══════════════════════════════════ NAV ══════════════════════════ -->
+<nav id="nav">
+  <div class="container nav-inner">
+    <a href="index.html" class="logo">Digit<span class="logo-dot">.</span>ora</a>
+    <ul class="nav-links">
+      <li><a href="index.html#features">Features</a></li>
+      <li><a href="index.html#pricing">Pricing</a></li>
+      <li><a href="about.html" class="active">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <div class="nav-right">
+      <div class="toggle-switch">
+        <label class="switch-label">
+          <input type="checkbox" class="checkbox" id="themeCheckbox"/>
+          <span class="slider"></span>
+        </label>
+      </div>
+      </div>
+      <a href="index.html" class="btn btn-ghost btn-sm desktop-only">Sign In</a>
+      <a href="index.html#pricing" class="btn btn-primary btn-sm">Get Started</a>
+      <button class="ham" id="ham"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+
+<div class="mob-menu" id="mobMenu">
+  <a href="index.html#features">Features</a>
+  <a href="index.html#pricing">Pricing</a>
+  <a href="about.html">About</a>
+  <a href="contact.html">Contact</a>
+  <div class="mob-ctas">
+    <a href="index.html" class="btn btn-ghost btn-sm">Sign In</a>
+    <a href="index.html#pricing" class="btn btn-primary btn-sm">Get Started</a>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════ HERO ══════════════════════════ -->
+<section id="about-hero">
+  <!-- Animated glow orbs -->
+  <div class="hero-glow" style="width:600px;height:600px;background:var(--accent);opacity:.07;top:-200px;right:-100px;filter:blur(130px)"></div>
+  <div class="hero-glow" style="width:400px;height:400px;background:var(--indigo);opacity:.09;bottom:-100px;left:0;filter:blur(110px)"></div>
+  <div class="hero-glow" style="width:300px;height:300px;background:var(--accent2);opacity:.05;top:30%;left:10%;filter:blur(100px)"></div>
+
+  <div class="container">
+    <div class="about-hero-inner">
+
+      <!-- Badge -->
+      <div class="badge reveal">
+        <span class="badge-dot"></span>
+        <span class="t-label" style="letter-spacing:.12em">Our Mission</span>
+      </div>
+
+      <!-- Main headline -->
+      <h1 class="t-display fs-hero hero-mission reveal reveal-d1">
+        We believe automation<br/>
+        should be <span class="grad-cyan">for everyone.</span>
+      </h1>
+
+      <!-- Description -->
+      <p class="t-body hero-desc reveal reveal-d2">
+        Digitora was built by engineers who were tired of spending days on repetitive workflows. We set out to create a platform where any team — technical or not — could automate anything in minutes.
+      </p>
+
+      <!-- CTAs -->
+      <div class="hero-btns reveal reveal-d2">
+        <a href="#story" class="btn btn-primary">Our Story <span class="arrow">→</span></a>
+        <a href="index.html#pricing" class="btn btn-ghost">Start Free</a>
+      </div>
+
+      <!-- Metric strip — social proof inline -->
+      <div class="hero-metrics reveal reveal-d3">
+        <div class="hero-metric">
+          <span class="hero-metric-num">12K+</span>
+          <span class="hero-metric-label">Teams</span>
+        </div>
+        <div class="hero-metric-sep"></div>
+        <div class="hero-metric">
+          <span class="hero-metric-num">40+</span>
+          <span class="hero-metric-label">Team Members</span>
+        </div>
+        <div class="hero-metric-sep"></div>
+        <div class="hero-metric">
+          <span class="hero-metric-num">3.2B</span>
+          <span class="hero-metric-label">Runs / Month</span>
+        </div>
+        <div class="hero-metric-sep"></div>
+        <div class="hero-metric">
+          <span class="hero-metric-num">99.99%</span>
+          <span class="hero-metric-label">Uptime</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Scroll indicator -->
+  <div class="scroll-line">
+    <span class="t-label fs-xs" style="color:var(--text3)">Scroll</span>
+    <div class="scroll-bar"></div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════ STORY ══════════════════════════ -->
+<section id="story" class="section">
+  <div class="container">
+    <div class="story-grid">
+
+      <!-- LEFT: Sticky heading + stat pills -->
+      <div class="story-content reveal">
+        <p class="t-label sec-eyebrow">Our Story</p>
+        <h2 class="t-head fs-h2 sec-title">From frustration<br/>to a platform</h2>
+        <p class="t-body fs-body story-desc">
+          Digitora started in a small apartment in 2021. Three engineers — frustrated with clunky automation tools — decided to build something better. What began as an internal tool became a product used by thousands of teams worldwide.
+        </p>
+        <!-- Quick stat pills for visual interest -->
+        <div class="story-pills">
+          <div class="story-pill">
+            <div class="story-pill-icon">🗓️</div>
+            <div>
+              <div class="story-pill-val">2021</div>
+              <div class="story-pill-label">Founded</div>
+            </div>
+          </div>
+          <div class="story-pill">
+            <div class="story-pill-icon">🌍</div>
+            <div>
+              <div class="story-pill-val">12 countries</div>
+              <div class="story-pill-label">Remote-first team</div>
+            </div>
+          </div>
+          <div class="story-pill">
+            <div class="story-pill-icon">⚡</div>
+            <div>
+              <div class="story-pill-val">3.2B runs/mo</div>
+              <div class="story-pill-label">& growing fast</div>
+            </div>
+          </div>
+        </div>
+        <a href="index.html#features" class="btn btn-ghost btn-sm">See what we built <span class="arrow">→</span></a>
+      </div>
+
+      <!-- RIGHT: Timeline -->
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-card">
+            <span class="tl-year">2021 — Q1</span>
+            <div class="tl-title">The Idea</div>
+            <p class="tl-desc">Three engineers quit their jobs to build an AI-first automation platform. First prototype built in a weekend hackathon. Zero users, infinite ambition.</p>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-card">
+            <span class="tl-year">2021 — Q4</span>
+            <div class="tl-title">First 100 Users</div>
+            <p class="tl-desc">Launched private beta. 100 teams signed up in 48 hours. First enterprise customer — a Fortune 500 logistics company — within the first month.</p>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-card">
+            <span class="tl-year">2022 — Q2</span>
+            <div class="tl-title">$4M Seed Round</div>
+            <p class="tl-desc">Raised a $4M seed round led by Horizon Ventures. Expanded the team to 18 people across 6 countries. Launched the AI Workflow Builder — our signature feature.</p>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-card">
+            <span class="tl-year">2023 — Q3</span>
+            <div class="tl-title">Global Expansion</div>
+            <p class="tl-desc">Opened offices in London and Singapore. Reached 5,000 active teams. Launched our global edge network across 38 regions for sub-10ms execution latency.</p>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-card">
+            <span class="tl-year">2024 — Present</span>
+            <div class="tl-title">12K+ Teams & Growing</div>
+            <p class="tl-desc">Processing 3.2 billion workflow executions per month. 99.99% uptime for 18 consecutive months. And we're just getting started — the best is still ahead.</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════ VALUES ══════════════════════════ -->
+<section id="values" class="section">
+  <div class="container">
+    <div class="text-center reveal">
+      <p class="t-label sec-eyebrow" style="justify-content:center">Our Values</p>
+      <h2 class="t-head fs-h2 sec-title">What we stand for</h2>
+      <p class="t-body fs-body sec-sub" style="margin:0 auto">These aren't just words on a wall. They're the principles behind every product decision, every hire, and every line of code we write.</p>
+    </div>
+    <div class="values-grid reveal reveal-d1">
+      <div class="value-card">
+        <span class="v-num">01</span>
+        <div class="value-icon">🎯</div>
+        <h3 class="t-head fs-h3 value-title">Ruthless Simplicity</h3>
+        <p class="t-body fs-sm value-desc">Complexity is the enemy. We obsess over making the hard things feel easy — every feature must earn its place in the product.</p>
+      </div>
+      <div class="value-card">
+        <span class="v-num">02</span>
+        <div class="value-icon">🔭</div>
+        <h3 class="t-head fs-h3 value-title">Build for the Future</h3>
+        <p class="t-body fs-sm value-desc">We make decisions for the next 10 years, not the next quarter. Short-term convenience never trumps long-term integrity.</p>
+      </div>
+      <div class="value-card">
+        <span class="v-num">03</span>
+        <div class="value-icon">🤝</div>
+        <h3 class="t-head fs-h3 value-title">Customer Obsession</h3>
+        <p class="t-body fs-sm value-desc">Every team member reads support tickets. Understanding real user pain is non-negotiable — we're building for humans, not metrics.</p>
+      </div>
+      <div class="value-card">
+        <span class="v-num">04</span>
+        <div class="value-icon">⚡</div>
+        <h3 class="t-head fs-h3 value-title">Move with Urgency</h3>
+        <p class="t-body fs-sm value-desc">Speed is a feature. We ship fast, learn fast, and fix fast. A good solution today beats a perfect solution next quarter.</p>
+      </div>
+      <div class="value-card">
+        <span class="v-num">05</span>
+        <div class="value-icon">🔐</div>
+        <h3 class="t-head fs-h3 value-title">Trust is Everything</h3>
+        <p class="t-body fs-sm value-desc">Security and privacy are core values, not afterthoughts. We hold ourselves to a higher standard than industry compliance requires.</p>
+      </div>
+      <div class="value-card">
+        <span class="v-num">06</span>
+        <div class="value-icon">🌱</div>
+        <h3 class="t-head fs-h3 value-title">Grow Together</h3>
+        <p class="t-body fs-sm value-desc">We invest in our people first. A team that grows together builds better products. Radical transparency, genuine feedback, shared success.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════ TEAM ══════════════════════════ -->
+<section id="team" class="section">
+  <div class="container">
+    <div class="text-center reveal">
+      <p class="t-label sec-eyebrow" style="justify-content:center">The Team</p>
+      <h2 class="t-head fs-h2 sec-title">Built by people who care</h2>
+      <p class="t-body fs-body sec-sub" style="margin:0 auto">We're a remote-first team of 40+ across 12 countries — united by a shared obsession with making automation effortless.</p>
+    </div>
+    <div class="team-grid reveal reveal-d1">
+      <div class="team-card">
+        <div class="team-av" style="background:linear-gradient(135deg,#0EA5E9,#6366F1)">AK</div>
+        <div class="team-name t-head">Alex Kim</div>
+        <div class="team-role t-label">Co-founder & CEO</div>
+        <p class="t-body team-bio">Ex-Google Eng Lead. Built internal workflow tools used by 10K+ engineers. Obsessed with developer experience and AI systems.</p>
+        <div class="team-links">
+          <a href="#" class="team-link">𝕏</a>
+          <a href="#" class="team-link">in</a>
+        </div>
+      </div>
+      <div class="team-card">
+        <div class="team-av" style="background:linear-gradient(135deg,#10B981,#0EA5E9)">SR</div>
+        <div class="team-name t-head">Sara Reyes</div>
+        <div class="team-role t-label">Co-founder & CTO</div>
+        <p class="t-body team-bio">Former Staff Eng at Stripe. Architected payment systems processing $50B/year. Leads all of Digitora's infrastructure and platform engineering.</p>
+        <div class="team-links">
+          <a href="#" class="team-link">𝕏</a>
+          <a href="#" class="team-link">gh</a>
+        </div>
+      </div>
+      <div class="team-card">
+        <div class="team-av" style="background:linear-gradient(135deg,#F59E0B,#EC4899)">MP</div>
+        <div class="team-name t-head">Marcus Patel</div>
+        <div class="team-role t-label">Head of Product</div>
+        <p class="t-body team-bio">Previously PM at Notion and Linear. Shipped features used by millions. Brings a design-first mindset to every product decision at Digitora.</p>
+        <div class="team-links">
+          <a href="#" class="team-link">𝕏</a>
+          <a href="#" class="team-link">in</a>
+        </div>
+      </div>
+      <div class="team-card">
+        <div class="team-av" style="background:linear-gradient(135deg,#6366F1,#EC4899)">LN</div>
+        <div class="team-name t-head">Lily Nguyen</div>
+        <div class="team-role t-label">Head of Design</div>
+        <p class="t-body team-bio">Design lead at Figma for 4 years. Defines Digitora's visual language, design system, and user experience across all surfaces.</p>
+        <div class="team-links">
+          <a href="#" class="team-link">𝕏</a>
+          <a href="#" class="team-link">in</a>
+        </div>
+      </div>
+      <div class="team-card">
+        <div class="team-av" style="background:linear-gradient(135deg,#0EA5E9,#10B981)">JW</div>
+        <div class="team-name t-head">James Wu</div>
+        <div class="team-role t-label">VP Engineering</div>
+        <p class="t-body team-bio">Built distributed systems at Cloudflare that handled 100B+ daily requests. Leads backend infrastructure, reliability, and the global edge network.</p>
+        <div class="team-links">
+          <a href="#" class="team-link">gh</a>
+          <a href="#" class="team-link">in</a>
+        </div>
+      </div>
+      <div class="team-card">
+        <div class="team-av" style="background:linear-gradient(135deg,#EC4899,#F59E0B)">OA</div>
+        <div class="team-name t-head">Olivia Adams</div>
+        <div class="team-role t-label">Head of Growth</div>
+        <p class="t-body team-bio">Scaled HubSpot's PLG motion from 10K to 100K users. Expert in product-led growth, activation optimization, and B2B SaaS acquisition.</p>
+        <div class="team-links">
+          <a href="#" class="team-link">𝕏</a>
+          <a href="#" class="team-link">in</a>
+        </div>
+      </div>
+      <div class="team-card">
+        <div class="team-av" style="background:linear-gradient(135deg,#818CF8,#38BDF8)">TC</div>
+        <div class="team-name t-head">Tom Chen</div>
+        <div class="team-role t-label">Lead AI Engineer</div>
+        <p class="t-body team-bio">PhD in ML from MIT. Published research on LLM-based workflow generation. Leads the AI Workflow Builder — Digitora's most-loved feature.</p>
+        <div class="team-links">
+          <a href="#" class="team-link">gh</a>
+          <a href="#" class="team-link">in</a>
+        </div>
+      </div>
+      <div class="team-card">
+        <div class="team-av" style="background:linear-gradient(135deg,#10B981,#6366F1)">NB</div>
+        <div class="team-name t-head">Nina Becker</div>
+        <div class="team-role t-label">Head of Customer Success</div>
+        <p class="t-body team-bio">10 years in enterprise SaaS. Built CS teams at Salesforce and Zapier. Obsessed with turning new signups into long-term power users.</p>
+        <div class="team-links">
+          <a href="#" class="team-link">𝕏</a>
+          <a href="#" class="team-link">in</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════ STATS ══════════════════════════ -->
+<section id="about-stats" class="section">
+  <div class="container">
+    <div class="text-center reveal">
+      <p class="t-label sec-eyebrow" style="justify-content:center">By The Numbers</p>
+      <h2 class="t-head fs-h2 sec-title">Our growth in numbers</h2>
+    </div>
+    <div class="stats-grid reveal reveal-d1">
+      <div class="stat-card">
+        <span class="stat-icon">👥</span>
+        <div class="stat-num">40+</div>
+        <div class="stat-label t-med">Team Members</div>
+        <span class="stat-badge">🌍 12 countries</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-icon">🚀</span>
+        <div class="stat-num">12K+</div>
+        <div class="stat-label t-med">Active Teams</div>
+        <span class="stat-badge">↑ 340% YoY</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-icon">⚡</span>
+        <div class="stat-num">3.2B</div>
+        <div class="stat-label t-med">Monthly Executions</div>
+        <span class="stat-badge">↑ 41% MoM</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-icon">💰</span>
+        <div class="stat-num">$4M</div>
+        <div class="stat-label t-med">Seed Funding</div>
+        <span class="stat-badge">Series A soon</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════ BACKERS ══════════════════════════ -->
+<div id="backers">
+  <div class="container">
+    <div class="backers-top">
+      <span class="t-label fs-xs" style="color:var(--text3); white-space:nowrap">Backed by world-class investors</span>
+    </div>
+    <div class="backers-row">
+      <span class="backer-chip">Horizon Ventures</span>
+      <span class="backer-chip">Sequoia Scout</span>
+      <span class="backer-chip">Y Combinator</span>
+      <span class="backer-chip">Andreessen Scout</span>
+      <span class="backer-chip">SV Angel</span>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════ CTA ══════════════════════════ -->
+<section id="about-cta" class="section">
+  <div class="cta-glow-a"></div>
+  <div class="container">
+    <div class="about-cta-inner reveal">
+      <p class="t-label sec-eyebrow" style="justify-content:center">Join Us</p>
+      <h2 class="t-display fs-h2" style="margin-bottom:1rem">
+        Ready to build the<br/>
+        <span class="grad-cyan">future of automation?</span>
+      </h2>
+      <p class="t-body fs-body" style="color:var(--text2);margin:0 auto 0;max-width:520px">Whether you want to use Digitora or help build it — we'd love to have you.</p>
+      <div class="cta-two-cols reveal reveal-d1">
+        <div class="cta-card">
+          <div class="cta-card-icon">🚀</div>
+          <h3>Start Automating</h3>
+          <p>Join 12,000+ teams who automate their most time-consuming work with Digitora. Free forever, no credit card required.</p>
+          <a href="index.html#pricing" class="btn btn-primary btn-sm">Try Free <span class="arrow">→</span></a>
+        </div>
+        <div class="cta-card">
+          <div class="cta-card-icon">💼</div>
+          <h3>Join Our Team</h3>
+          <p>We're hiring across engineering, design, and growth. Remote-first, competitive salary, meaningful equity, and real impact.</p>
+          <a href="contact.html" class="btn btn-ghost btn-sm">See Open Roles <span class="arrow">→</span></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════ FOOTER ══════════════════════════ -->
+<footer>
+  <div class="container">
+    <div class="footer-bottom t-body fs-xs">
+      <a href="index.html" class="logo" style="font-size:1.2rem">Digit<span class="logo-dot">.</span>ora</a>
+      <div class="footer-links-row">
+        <a href="index.html">Home</a>
+        <a href="index.html#features">Features</a>
+        <a href="index.html#pricing">Pricing</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a href="#">Privacy</a>
+        <a href="#">Terms</a>
+      </div>
+      <div class="footer-socials">
+        <a href="#" class="soc">𝕏</a>
+        <a href="#" class="soc">in</a>
+        <a href="#" class="soc">gh</a>
+      </div>
+    </div>
+    <p class="t-body fs-xs" style="color:var(--text3);text-align:center;margin-top:1.5rem">
+      © 2025 Digitora, Inc. All rights reserved.
+    </p>
+  </div>
+</footer>
+
+<!-- ══════════════════════════════════ SCRIPTS ══════════════════════════ -->
+  <script src="assets/js/about.js"></script>
+</body>
+</html>

@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<!--
+=======================================================================
+  DIGITORA — AI Workflow Automation Platform
+  Pricing Page (pricing.html)
+=======================================================================
+  SECTIONS
+  --------
+  1. Navigation      — Fixed nav with dark/light toggle
+  2. Hero            — Pricing page headline + billing toggle
+  3. Pricing Cards   — 3 tiers (Starter / Pro / Enterprise)
+  4. Feature Compare — Full comparison table
+  5. FAQ             — Pricing-specific questions
+  6. CTA             — Bottom conversion section
+  7. Footer
+=======================================================================
+-->
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Pricing — Digitora</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="assets/css/pricing.css"/>
+</head>
+<body>
+
+<!-- ══════════════════════════ NAV ══════════════════════════ -->
+<nav id="nav">
+  <div class="container nav-inner">
+    <a href="index.html" class="logo">Digit<span class="logo-dot">.</span>ora</a>
+    <ul class="nav-links">
+      <li><a href="index.html#features">Features</a></li>
+      <li><a href="pricing.html" class="active">Pricing</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <div class="nav-right">
+      <div class="toggle-switch">
+        <label class="switch-label">
+          <input type="checkbox" class="checkbox" id="themeCheckbox"/>
+          <span class="slider"></span>
+        </label>
+      </div>
+      </div>
+      <a href="#" class="btn btn-ghost btn-sm desktop-only">Sign In</a>
+      <a href="#pricing-cards" class="btn btn-primary btn-sm">Get Started</a>
+      <button class="ham" id="ham"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+<div class="mob-menu" id="mobMenu">
+  <a href="index.html#features">Features</a>
+  <a href="pricing.html">Pricing</a>
+  <a href="about.html">About</a>
+  <a href="contact.html">Contact</a>
+  <div class="mob-ctas">
+    <a href="#" class="btn btn-ghost btn-sm">Sign In</a>
+    <a href="#pricing-cards" class="btn btn-primary btn-sm">Get Started</a>
+  </div>
+</div>
+
+<!-- ══════════════════════════ HERO ══════════════════════════ -->
+<section id="pricing-hero">
+  <div class="pricing-hero-glow" style="width:500px;height:400px;background:var(--accent);opacity:.08;top:-100px;left:50%;transform:translateX(-50%)"></div>
+  <div class="pricing-hero-glow" style="width:300px;height:300px;background:var(--indigo);opacity:.07;top:0;right:5%"></div>
+  <div class="container">
+    <div class="pricing-hero-inner">
+      <p class="t-label reveal" style="color:var(--accent2);letter-spacing:.16em;margin-bottom:1rem">Pricing</p>
+      <h1 class="t-display fs-hero reveal reveal-d1">
+        Simple pricing,<br/>
+        <span class="grad-cyan">no surprises.</span>
+      </h1>
+      <p class="t-body fs-body reveal reveal-d1" style="color:var(--text2);margin:.9rem auto 0;max-width:500px;line-height:1.8">
+        Start free and scale as you grow. All plans include our core AI features — pay only for what you need.
+      </p>
+
+      <!-- Billing toggle -->
+      <div class="reveal reveal-d2">
+        <div class="billing-toggle" id="billingToggle">
+          <button class="bill-opt active" data-period="monthly">Monthly</button>
+          <button class="bill-opt" data-period="annual">
+            Annual
+          </button>
+        </div>
+        <span class="bill-save">🎉 Save up to 25%</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════ CARDS ══════════════════════════ -->
+<section id="pricing-cards">
+  <div class="container">
+    <div class="cards-grid">
+
+      <!-- STARTER -->
+      <div class="price-card reveal">
+        <p class="t-label price-tier">Starter</p>
+        <div class="price-amount">
+          <span class="price-currency">$</span>
+          <span class="price-num price-monthly">0</span>
+          <span class="price-num price-annual">0</span>
+        </div>
+        <p class="price-period">Forever free — no credit card</p>
+        <p class="t-body fs-sm price-desc">Perfect for individuals and small teams getting started with workflow automation.</p>
+        <ul class="feat-list">
+          <li><span class="check yes">✓</span>5 active workflows</li>
+          <li><span class="check yes">✓</span>1,000 executions / month</li>
+          <li><span class="check yes">✓</span>20 integrations</li>
+          <li><span class="check yes">✓</span>Basic analytics dashboard</li>
+          <li><span class="check yes">✓</span>Community support</li>
+          <li class="muted"><span class="check no">✕</span>Team collaboration</li>
+          <li class="muted"><span class="check no">✕</span>Custom triggers</li>
+          <li class="muted"><span class="check no">✕</span>Priority support</li>
+        </ul>
+        <a href="#" class="btn btn-ghost btn-full">Get Started Free</a>
+      </div>
+
+      <!-- PRO (POPULAR) -->
+      <div class="price-card popular reveal reveal-d1">
+        <div class="popular-badge">Most Popular</div>
+        <p class="t-label price-tier">Pro</p>
+        <div class="price-amount">
+          <span class="price-currency">$</span>
+          <span class="price-num price-monthly">49</span>
+          <span class="price-num price-annual">37</span>
+        </div>
+        <p class="price-period price-monthly">per seat / month</p>
+        <p class="price-period price-annual">per seat / month, billed annually</p>
+        <p class="t-body fs-sm price-desc">For growing teams that need unlimited workflows, more integrations, and priority support.</p>
+        <ul class="feat-list">
+          <li><span class="check yes">✓</span>Unlimited workflows</li>
+          <li><span class="check yes">✓</span>500K executions / month</li>
+          <li><span class="check yes">✓</span>All 200+ integrations</li>
+          <li><span class="check yes">✓</span>Advanced analytics</li>
+          <li><span class="check yes">✓</span>Priority support (4h SLA)</li>
+          <li><span class="check yes">✓</span>Team collaboration</li>
+          <li><span class="check yes">✓</span>Custom triggers & webhooks</li>
+          <li class="muted"><span class="check no">✕</span>SSO / SAML</li>
+        </ul>
+        <a href="#" class="btn btn-primary btn-full">Start 14-Day Trial <span class="arrow">→</span></a>
+      </div>
+
+      <!-- ENTERPRISE -->
+      <div class="price-card reveal reveal-d2">
+        <p class="t-label price-tier">Enterprise</p>
+        <div class="price-amount">
+          <span class="price-num" style="font-size:clamp(2rem,3.5vw,2.8rem);letter-spacing:-.02em">Custom</span>
+        </div>
+        <p class="price-period">Volume pricing available</p>
+        <p class="t-body fs-sm price-desc">For large organizations needing enterprise-grade security, compliance, and dedicated support.</p>
+        <ul class="feat-list">
+          <li><span class="check yes">✓</span>Unlimited everything</li>
+          <li><span class="check yes">✓</span>Dedicated infrastructure</li>
+          <li><span class="check yes">✓</span>SSO / SAML / SCIM</li>
+          <li><span class="check yes">✓</span>24/7 dedicated support</li>
+          <li><span class="check yes">✓</span>99.99% uptime SLA</li>
+          <li><span class="check yes">✓</span>Custom integrations</li>
+          <li><span class="check yes">✓</span>Audit logs & compliance</li>
+          <li><span class="check yes">✓</span>On-premise option</li>
+        </ul>
+        <a href="contact.html" class="btn btn-ghost btn-full">Contact Sales <span class="arrow">→</span></a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════ COMPARE TABLE ══════════════════════════ -->
+<section id="compare" class="section">
+  <div class="container">
+    <div class="text-center reveal">
+      <p class="t-label" style="color:var(--accent2);letter-spacing:.16em;margin-bottom:.8rem">Compare Plans</p>
+      <h2 class="t-head fs-h2">Everything side by side</h2>
+    </div>
+    <div class="compare-wrap reveal reveal-d1">
+      <table class="compare-table">
+        <thead>
+          <tr>
+            <th style="width:36%">
+              <span style="color:var(--text2);font-size:.8rem;font-weight:500">All features compared</span>
+            </th>
+            <th>
+              <span class="th-plan-name">Starter</span>
+              <span class="th-plan-price">Free forever</span>
+              <a href="#" class="th-plan-cta" style="display:flex">Get Started</a>
+            </th>
+            <th class="pop-col">
+              <span class="th-plan-name">Pro</span>
+              <span class="pop-badge">Most Popular</span>
+              <span class="th-plan-price" style="display:block;margin-top:.3rem">From $37/mo</span>
+              <a href="#" class="th-plan-cta primary" style="display:flex">Start Trial</a>
+            </th>
+            <th>
+              <span class="th-plan-name">Enterprise</span>
+              <span class="th-plan-price">Custom pricing</span>
+              <a href="contact.html" class="th-plan-cta" style="display:flex">Contact Us</a>
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- Workflows -->
+          <tr class="cat-row"><td colspan="4">Workflows & Executions</td></tr>
+          <tr>
+            <td>Active workflows</td>
+            <td><span class="tbl-val">5</span></td>
+            <td class="pop-col-cell"><span class="tbl-val">Unlimited</span></td>
+            <td><span class="tbl-val">Unlimited</span></td>
+          </tr>
+          <tr>
+            <td>Executions / month</td>
+            <td><span class="tbl-val">1,000</span></td>
+            <td class="pop-col-cell"><span class="tbl-val">500,000</span></td>
+            <td><span class="tbl-val">Unlimited</span></td>
+          </tr>
+          <tr>
+            <td>AI Workflow Builder</td>
+            <td><span class="tbl-yes">✓</span></td>
+            <td class="pop-col-cell"><span class="tbl-yes">✓</span></td>
+            <td><span class="tbl-yes">✓</span></td>
+          </tr>
+          <tr>
+            <td>Custom triggers & webhooks</td>
+            <td><span class="tbl-no">—</span></td>
+            <td class="pop-col-cell"><span class="tbl-yes">✓</span></td>
+            <td><span class="tbl-yes">✓</span></td>
+          </tr>
+          <tr>
+            <td>Retry on failure</td>
+            <td><span class="tbl-val">3 retries</span></td>
+            <td class="pop-col-cell"><span class="tbl-val">Unlimited</span></td>
+            <td><span class="tbl-val">Unlimited</span></td>
+          </tr>
+          <!-- Integrations -->
+          <tr class="cat-row"><td colspan="4">Integrations</td></tr>
+          <tr>
+            <td>Native integrations</td>
+            <td><span class="tbl-val">20</span></td>
+            <td class="pop-col-cell"><span class="tbl-val">200+</span></td>
+            <td><span class="tbl-val">200+ custom</span></td>
+          </tr>
+          <tr>
+            <td>REST API access</td>
+            <td><span class="tbl-no">—</span></td>
+            <td class="pop-col-cell"><span class="tbl-yes">✓</span></td>
+            <td><span class="tbl-yes">✓</span></td>
+          </tr>
+          <tr>
+            <td>Custom integrations</td>
+            <td><span class="tbl-no">—</span></td>
+            <td class="pop-col-cell"><span class="tbl-no">—</span></td>
+            <td><span class="tbl-yes">✓</span></td>
+          </tr>
+          <!-- Security -->
+          <tr class="cat-row"><td colspan="4">Security & Compliance</td></tr>
+          <tr>
+            <td>SOC 2 Type II</td>
+            <td><span class="tbl-yes">✓</span></td>
+            <td class="pop-col-cell"><span class="tbl-yes">✓</span></td>
+            <td><span class="tbl-yes">✓</span></td>
+          </tr>
+          <tr>
+            <td>SSO / SAML</td>
+            <td><span class="tbl-no">—</span></td>
+            <td class="pop-col-cell"><span class="tbl-no">—</span></td>
+            <td><span class="tbl-yes">✓</span></td>
+          </tr>
+          <tr>
+            <td>Audit logs</td>
+            <td><span class="tbl-no">—</span></td>
+            <td class="pop-col-cell"><span class="tbl-val">30 days</span></td>
+            <td><span class="tbl-val">Unlimited</span></td>
+          </tr>
+          <tr>
+            <td>On-premise deployment</td>
+            <td><span class="tbl-no">—</span></td>
+            <td class="pop-col-cell"><span class="tbl-no">—</span></td>
+            <td><span class="tbl-yes">✓</span></td>
+          </tr>
+          <!-- Support -->
+          <tr class="cat-row"><td colspan="4">Support</td></tr>
+          <tr>
+            <td>Support channel</td>
+            <td><span class="tbl-val">Community</span></td>
+            <td class="pop-col-cell"><span class="tbl-val">Email + Chat</span></td>
+            <td><span class="tbl-val">Dedicated CSM</span></td>
+          </tr>
+          <tr>
+            <td>Response time SLA</td>
+            <td><span class="tbl-no">—</span></td>
+            <td class="pop-col-cell"><span class="tbl-val">4 hours</span></td>
+            <td><span class="tbl-val">1 hour</span></td>
+          </tr>
+          <tr>
+            <td>Uptime SLA</td>
+            <td><span class="tbl-val">99.9%</span></td>
+            <td class="pop-col-cell"><span class="tbl-val">99.95%</span></td>
+            <td><span class="tbl-val">99.99%</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════ FAQ ══════════════════════════ -->
+<section id="pricing-faq" class="section">
+  <div class="container">
+    <div class="text-center reveal">
+      <p class="t-label" style="color:var(--accent2);letter-spacing:.16em;margin-bottom:.8rem">FAQ</p>
+      <h2 class="t-head fs-h2">Pricing questions</h2>
+    </div>
+    <div class="faq-grid reveal reveal-d1">
+      <div class="faq-item">
+        <div class="faq-q">Can I change plans anytime? <span class="faq-plus">+</span></div>
+        <div class="faq-a">Yes. You can upgrade or downgrade at any time. Upgrades are prorated immediately. Downgrades take effect at the end of your current billing period.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">What happens when I hit my execution limit? <span class="faq-plus">+</span></div>
+        <div class="faq-a">We'll notify you at 80% and 100% of your limit. Workflows pause gracefully — no data loss. You can upgrade instantly or purchase additional execution packs.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Is there a free trial for Pro? <span class="faq-plus">+</span></div>
+        <div class="faq-a">Yes — 14 days full Pro access, no credit card required. At the end of the trial you can choose to upgrade or stay on the free Starter plan.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Do you offer discounts for startups or nonprofits? <span class="faq-plus">+</span></div>
+        <div class="faq-a">Yes. We offer 50% off for early-stage startups (under $1M ARR) and verified nonprofits. Contact our team with proof of eligibility to apply.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">How does per-seat pricing work? <span class="faq-plus">+</span></div>
+        <div class="faq-a">Each team member who needs to create or manage workflows needs a seat. Read-only viewers and approvers are free. You can add or remove seats anytime.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">What payment methods do you accept? <span class="faq-plus">+</span></div>
+        <div class="faq-a">We accept all major credit cards (Visa, Mastercard, Amex), PayPal, and bank transfers for annual Enterprise plans. All payments are processed securely via Stripe.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════ CTA ══════════════════════════ -->
+<section id="pricing-cta" class="section">
+  <div class="container">
+    <div class="pricing-cta-inner reveal">
+      <p class="t-label" style="color:var(--accent2);letter-spacing:.16em;margin-bottom:1rem;display:block">Start Today</p>
+      <h2 class="t-display fs-h2" style="margin-bottom:1rem">
+        Ready to automate?<br/>
+        <span class="grad-cyan">Start free today.</span>
+      </h2>
+      <p class="t-body fs-body" style="color:var(--text2);margin:0 auto 2.5rem;max-width:480px">
+        Join 12,000+ teams. No credit card, no time limit — just start building.
+      </p>
+      <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap">
+        <a href="#" class="btn btn-primary">Start Free <span class="arrow">→</span></a>
+        <a href="contact.html" class="btn btn-ghost">Talk to Sales</a>
+      </div>
+      <!-- Trust badges -->
+      <div class="trust-row">
+        <div class="trust-item"><span class="trust-icon">🔒</span> SOC 2 Certified</div>
+        <div class="trust-item"><span class="trust-icon">✅</span> No credit card</div>
+        <div class="trust-item"><span class="trust-icon">⚡</span> Setup in 5 min</div>
+        <div class="trust-item"><span class="trust-icon">🔄</span> Cancel anytime</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════ FOOTER ══════════════════════════ -->
+<footer>
+  <div class="container">
+    <div class="footer-bottom t-body fs-xs">
+      <a href="index.html" class="logo" style="font-size:1.2rem">Digit<span class="logo-dot">.</span>ora</a>
+      <div class="footer-links-row">
+        <a href="index.html">Home</a>
+        <a href="index.html#features">Features</a>
+        <a href="pricing.html">Pricing</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a href="#">Privacy</a>
+        <a href="#">Terms</a>
+      </div>
+      <div class="footer-socials">
+        <a href="#" class="soc">𝕏</a>
+        <a href="#" class="soc">in</a>
+        <a href="#" class="soc">gh</a>
+      </div>
+    </div>
+    <p class="t-body fs-xs" style="color:var(--text3);text-align:center;margin-top:1.5rem">© 2025 Digitora, Inc. All rights reserved.</p>
+  </div>
+</footer>
+
+<!-- ══════════════════════════ SCRIPTS ══════════════════════════ -->
+  <script src="assets/js/pricing.js"></script>
+</body>
+</html>

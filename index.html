@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<!--
+=======================================================================
+  DIGITORA — AI Workflow Automation Platform
+  Homepage Template (index.html)
+=======================================================================
+  Version    : 1.0.0
+  Author     : Digitora Team
+  License    : ThemeForest Regular / Extended License
+
+  DESCRIPTION
+  -----------
+  A fully responsive HTML5 landing page for an AI Workflow Automation
+  SaaS product. Built with vanilla HTML, CSS, and JavaScript — no
+  frameworks required.
+
+  SECTIONS (in order)
+  -------------------
+  1.  Navigation       — Fixed top nav with dark/light toggle + hamburger
+  2.  Hero             — 3D animated ball (Three.js) + headline + CTA
+  3.  Logos            — Infinite marquee strip of trusted brand names
+  4.  Features         — 6-card bento grid with 3D tilt on hover
+  5.  How It Works     — 4-step process with numbered circles
+  6.  Showcase         — Live Canvas 2D workflow diagram animation
+  7.  Stats            — 4 animated counter cards
+  8.  Pricing          — 3-tier pricing cards (Starter / Pro / Enterprise)
+  9.  Testimonials     — Auto-sliding carousel with touch support
+  10. FAQ              — Accordion with open/close toggle
+  11. CTA              — Full-width call-to-action with particle canvas
+  12. Footer           — 4-column footer with newsletter input
+
+  JAVASCRIPT FEATURES
+  -------------------
+  - Dark / Light mode toggle (CSS variables swap instantly)
+  - GSAP ScrollTrigger scroll-reveal animations on all sections
+  - Three.js hero 3D icosahedron with orbital rings + mouse parallax
+  - Three.js background particle field (hero section)
+  - Three.js CTA particle field
+  - Canvas 2D live workflow diagram (Showcase section)
+  - Feature card 3D CSS tilt on mousemove
+  - Testimonial carousel (auto-slide, dots, swipe, pause-on-hover)
+  - GSAP stat number count-up animation
+  - FAQ accordion
+  - Sticky nav with scroll shadow
+  - Mobile hamburger menu
+
+  EXTERNAL LIBRARIES (CDN — no npm needed)
+  -----------------------------------------
+  - Three.js  r128   https://cdnjs.cloudflare.com/ajax/libs/three.js/
+  - GSAP      3.12.2 https://cdnjs.cloudflare.com/ajax/libs/gsap/
+  - Google Fonts: Bricolage Grotesque + Plus Jakarta Sans
+
+  FONTS
+  -----
+  - Headings : Bricolage Grotesque (800, 700)
+  - Body      : Plus Jakarta Sans  (400, 500, 600, 700)
+
+  COLOR PALETTE
+  -------------
+  Dark  → Background: #030B18  Accent: #0EA5E9  Indigo: #6366F1
+  Light → Background: #F0F7FF  Accent: #0284C7  Indigo: #4F46E5
+
+  BROWSER SUPPORT
+  ---------------
+  Chrome 90+, Firefox 88+, Safari 14+, Edge 90+
+
+  CUSTOMIZATION
+  -------------
+  1. To change brand name  → Search & replace "Digitora"
+  2. To change accent color → Update --accent in :root and [data-theme="light"]
+  3. To change fonts       → Update @import link + font-family in .t-display / body
+  4. To add sections       → Copy an existing <section> block and update content
+
+=======================================================================
+-->
+<html lang="en" data-theme="dark">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Digitora — AI Workflow Automation Platform</title>
+
+  <!-- ── Google Fonts ─────────────────────────────────────────────────
+     Bricolage Grotesque : used for all headings and display text
+     Plus Jakarta Sans   : used for body text, labels, buttons
+──────────────────────────────────────────────────────────────────── -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96;600;12..96,700;12..96,800&display=swap"
+    rel="stylesheet" />
+
+  <!-- ── External JS Libraries (CDN) ──────────────────────────────────
+     Three.js     : 3D canvas rendering for hero ball and CTA particles
+     GSAP         : scroll-triggered animations and count-up effects
+     ScrollTrigger: GSAP plugin — triggers animations on scroll position
+──────────────────────────────────────────────────────────────────── -->
+  <link rel="stylesheet" href="assets/css/home.css">
+</head>
+
+<body>
+
+  <!-- ═══════════════════════════════════ NAV ═══ -->
+  <nav id="nav">
+    <div class="container nav-inner">
+      <div class="logo">Digit<span class="logo-dot">.</span>ora</div>
+      <ul class="nav-links">
+        <li><a href="#features">Features</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+        <li><a href="#how">How It Works</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <div class="nav-right">
+        <div class="toggle-switch">
+          <label class="switch-label">
+            <input type="checkbox" class="checkbox" id="themeCheckbox" />
+            <span class="slider"></span>
+          </label>
+        </div>
+        <a href="#" class="btn btn-ghost btn-sm desktop-only">Sign In</a>
+        <a href="#pricing" class="btn btn-primary btn-sm">Get Started</a>
+        <button class="ham" id="ham" aria-label="Menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="mob-menu" id="mobMenu">
+    <a href="#features">Features</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#how">How It Works</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+    <div class="mob-ctas">
+      <a href="#" class="btn btn-ghost btn-sm">Sign In</a>
+      <a href="#pricing" class="btn btn-primary btn-sm">Get Started</a>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════ HERO ═══ -->
+  <section id="hero">
+    <canvas id="hero-bg"></canvas>
+    <div class="hero-glow" style="width:560px;height:560px;background:var(--accent);opacity:.1;top:-180px;right:0">
+    </div>
+    <div class="hero-glow" style="width:360px;height:360px;background:var(--indigo);opacity:.12;bottom:-100px;left:5%">
+    </div>
+
+    <div class="container">
+      <div class="hero-inner">
+        <!-- Left: Content -->
+        <div class="hero-content">
+          <div class="badge reveal">
+            <span class="badge-pulse"></span>
+            <span class="t-label" style="letter-spacing:.1em">AI-Powered · Now in Beta</span>
+          </div>
+          <h1 class="t-display fs-hero hero-title reveal reveal-d1">
+            <span class="line">Automate Every</span>
+            <span class="line grad-cyan">Workflow</span>
+            <span class="line">With AI.</span>
+          </h1>
+          <p class="hero-sub reveal reveal-d2">
+            Digitora connects your entire stack and turns manual processes into intelligent, self-running workflows — no
+            code required. Built for teams that move fast.
+          </p>
+          <div class="hero-cta reveal reveal-d2">
+            <a href="#pricing" class="btn btn-primary">Start Free <span class="arrow">→</span></a>
+            <a href="#how" class="btn btn-ghost"><span>▶</span> See How It Works</a>
+          </div>
+          <div class="hero-proof reveal reveal-d3">
+            <div class="proof-avatars">
+              <div class="proof-av">MK</div>
+              <div class="proof-av">SL</div>
+              <div class="proof-av">AR</div>
+              <div class="proof-av">JR</div>
+              <div class="proof-av">+</div>
+            </div>
+            <div class="proof-text"><strong>12,000+</strong> teams automate<br />workflows with Digitora</div>
+            <div class="proof-sep"></div>
+            <div class="proof-rating">
+              <div class="proof-stars">★★★★★</div>
+              <div class="proof-score t-med fs-xs">4.9 / 5</div>
+            </div>
+          </div>
+        </div>
+        <!-- Right: 3D Canvas -->
+        <div class="hero-visual reveal reveal-d1">
+          <canvas id="hero-3d"></canvas>
+        </div>
+      </div>
+    </div>
+    <div class="scroll-cue">
+      <span class="t-label fs-xs" style="color:var(--text3)">Scroll</span>
+      <div class="scroll-bar"></div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════ LOGOS ═══ -->
+  <div id="logos">
+    <div class="container text-center">
+      <div class="logos-top">
+        <span class="logos-stat-num">12,000+</span>
+        <span class="t-label fs-xs" style="color:var(--text3)">teams automate with Digitora</span>
+        <span class="logos-divider"></span>
+        <span class="t-label fs-xs" style="color:var(--text3)">including teams at</span>
+      </div>
+      <div class="marquee-wrap">
+        <div class="marquee-track" id="marqueeTrack">
+          <div class="logo-chip"><span class="logo-chip-name">Stripe</span></div>
+          <div class="logo-chip"><span class="logo-chip-name">Vercel</span></div>
+          <div class="logo-chip"><span class="logo-chip-name">Notion</span></div>
+          <div class="logo-chip"><span class="logo-chip-name">Linear</span></div>
+          <div class="logo-chip"><span class="logo-chip-name">Figma</span></div>
+          <div class="logo-chip"><span class="logo-chip-name">Shopify</span></div>
+          <div class="logo-chip"><span class="logo-chip-name">Supabase</span></div>
+          <div class="logo-chip"><span class="logo-chip-name">Cloudflare</span></div>
+          <div class="logo-chip"><span class="logo-chip-name">Resend</span></div>
+          <div class="logo-chip"><span class="logo-chip-name">PlanetScale</span></div>
+          <!-- duplicate for seamless loop -->
+          <div class="logo-chip"><span class="logo-chip-name">Stripe</span></div>
+          <div class="logo-chip"><span class="logo-chip-name">Vercel</span></div>
+          <div class="logo-chip"><span class="logo-chip-name">Notion</span></div>
+          <div class="logo-chip"><span class="logo-chip-name">Linear</span></div>
+          <div class="logo-chip"><span class="logo-chip-name">Figma</span></div>
+          <div class="logo-chip"><span class="logo-chip-name">Shopify</span></div>
+          <div class="logo-chip"><span class="logo-chip-name">Supabase</span></div>
+          <div class="logo-chip"><span class="logo-chip-name">Cloudflare</span></div>
+          <div class="logo-chip"><span class="logo-chip-name">Resend</span></div>
+          <div class="logo-chip"><span class="logo-chip-name">PlanetScale</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════ FEATURES ═══ -->
+  <section id="features" class="section">
+    <div class="container">
+      <div class="features-header reveal">
+        <p class="t-label sec-eyebrow">Core Features</p>
+        <h2 class="t-head fs-h2 sec-title">Everything your team needs<br />to move faster</h2>
+        <p class="t-body fs-body sec-sub">Digitora replaces a dozen disconnected tools with one intelligent platform —
+          built for the way modern teams actually work.</p>
+      </div>
+      <div class="features-layout reveal reveal-d1">
+        <div class="feat-card large">
+          <div class="feat-tag">⚡ Core</div>
+          <div class="feat-icon-wrap">🤖</div>
+          <h3 class="t-head fs-h3 feat-title">AI Workflow Builder</h3>
+          <p class="t-body fs-sm feat-desc">Describe what you want to automate in plain English. Digitora's AI maps your
+            intent to a working workflow in seconds — no coding, no drag-and-drop diagrams required. Handles multi-step
+            logic, conditional branching, and retry strategies automatically.</p>
+          <a href="#" class="feat-link">Explore builder <span>→</span></a>
+        </div>
+        <div class="feat-card">
+          <div class="feat-tag">🔗 Integrations</div>
+          <div class="feat-icon-wrap">🌐</div>
+          <h3 class="t-head fs-h3 feat-title">200+ Native Connectors</h3>
+          <p class="t-body fs-sm feat-desc">Connect Slack, GitHub, Salesforce, HubSpot, Stripe, and 200+ more services
+            with one click. OAuth handled for you.</p>
+          <a href="#" class="feat-link">See all integrations <span>→</span></a>
+        </div>
+        <div class="feat-card">
+          <div class="feat-tag">📊 Analytics</div>
+          <div class="feat-icon-wrap">📈</div>
+          <h3 class="t-head fs-h3 feat-title">Real-Time Observability</h3>
+          <p class="t-body fs-sm feat-desc">Every workflow run is logged, traced, and visualized. Spot failures before
+            they impact your team with sub-second alerting.</p>
+          <a href="#" class="feat-link">View dashboard <span>→</span></a>
+        </div>
+        <div class="feat-card">
+          <div class="feat-tag">🔐 Security</div>
+          <div class="feat-icon-wrap">🔐</div>
+          <h3 class="t-head fs-h3 feat-title">Enterprise-Grade Security</h3>
+          <p class="t-body fs-sm feat-desc">SOC2 Type II certified. RBAC, SSO, audit logs, and end-to-end encryption.
+            Your data never leaves your region.</p>
+          <a href="#" class="feat-link">Security overview <span>→</span></a>
+        </div>
+        <div class="feat-card">
+          <div class="feat-tag">⚙️ API</div>
+          <div class="feat-icon-wrap">📡</div>
+          <h3 class="t-head fs-h3 feat-title">Headless API Mode</h3>
+          <p class="t-body fs-sm feat-desc">Trigger any workflow via REST or GraphQL. SDKs for TypeScript, Python, Go,
+            and Ruby. Full OpenAPI spec included.</p>
+          <a href="#" class="feat-link">API reference <span>→</span></a>
+        </div>
+        <div class="feat-card">
+          <div class="feat-tag">🌍 Scale</div>
+          <div class="feat-icon-wrap">⚡</div>
+          <h3 class="t-head fs-h3 feat-title">Global Edge Execution</h3>
+          <p class="t-body fs-sm feat-desc">Run workflows across 38 global regions. Auto-scaling handles millions of
+            executions per day with 99.99% uptime SLA.</p>
+          <a href="#" class="feat-link">Infrastructure <span>→</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════ HOW IT WORKS ═══ -->
+  <section id="how" class="section">
+    <div class="container">
+      <div class="text-center reveal" style="margin-bottom:0">
+        <p class="t-label sec-eyebrow" style="justify-content:center">How It Works</p>
+        <h2 class="t-head fs-h2 sec-title">From idea to automated<br />workflow in 4 steps</h2>
+        <p class="t-body fs-body sec-sub" style="margin:0 auto">No consultants. No long setup. Just describe, connect,
+          test, and launch.</p>
+      </div>
+      <div class="how-steps reveal reveal-d1">
+        <div class="how-step">
+          <span class="step-badge">01</span>
+          <div class="step-num-wrap">
+            <span class="step-num">✏️</span>
+          </div>
+          <p class="t-label" style="color:var(--accent2);letter-spacing:.12em;margin-bottom:.5rem;font-size:.65rem">Step
+            01</p>
+          <h3 class="t-head fs-h3 step-title">Describe</h3>
+          <p class="step-desc">Type what you want automated in plain English. Our AI parses intent and generates a
+            workflow blueprint instantly.</p>
+        </div>
+        <div class="how-step">
+          <span class="step-badge">02</span>
+          <div class="step-num-wrap">
+            <span class="step-num">🔗</span>
+          </div>
+          <p class="t-label" style="color:var(--accent2);letter-spacing:.12em;margin-bottom:.5rem;font-size:.65rem">Step
+            02</p>
+          <h3 class="t-head fs-h3 step-title">Connect</h3>
+          <p class="step-desc">Authorize the apps and services your workflow needs. One-click OAuth — no API keys to
+            manage manually.</p>
+        </div>
+        <div class="how-step">
+          <span class="step-badge">03</span>
+          <div class="step-num-wrap">
+            <span class="step-num">🧪</span>
+          </div>
+          <p class="t-label" style="color:var(--accent2);letter-spacing:.12em;margin-bottom:.5rem;font-size:.65rem">Step
+            03</p>
+          <h3 class="t-head fs-h3 step-title">Test</h3>
+          <p class="step-desc">Run your workflow with live data in sandbox mode. Review each step's output before going
+            to production.</p>
+        </div>
+        <div class="how-step">
+          <span class="step-badge">04</span>
+          <div class="step-num-wrap">
+            <span class="step-num">🚀</span>
+          </div>
+          <p class="t-label" style="color:var(--accent2);letter-spacing:.12em;margin-bottom:.5rem;font-size:.65rem">Step
+            04</p>
+          <h3 class="t-head fs-h3 step-title">Launch</h3>
+          <p class="step-desc">Deploy with one click. Monitor, iterate, and scale — your workflow runs 24/7 on our
+            global edge network.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════ SHOWCASE ═══ -->
+  <section id="showcase" class="section">
+    <div class="container">
+      <div class="grid-2">
+        <div class="reveal">
+          <div class="showcase-pills">
+            <span class="showcase-pill">3D Visualization</span>
+            <span class="showcase-pill">Live Data</span>
+            <span class="showcase-pill">Real-Time</span>
+          </div>
+          <p class="t-label sec-eyebrow">Platform</p>
+          <h2 class="t-head fs-h2 sec-title">See your automations in three dimensions</h2>
+          <p class="t-body fs-body sec-sub">Our 3D workflow map visualizes every node, trigger, and connection in real
+            time — so you can understand complex automations at a glance.</p>
+          <div class="showcase-feats">
+            <div class="s-feat">
+              <div class="s-feat-icon">🗺️</div>
+              <div>
+                <h4>Live Execution Graph</h4>
+                <p>Watch data flow through your workflow in real time. Identify bottlenecks before they cause issues.
+                </p>
+              </div>
+            </div>
+            <div class="s-feat">
+              <div class="s-feat-icon">🔄</div>
+              <div>
+                <h4>Conflict-Free Collaboration</h4>
+                <p>Multiple team members can edit workflows simultaneously. Built on CRDTs — zero merge conflicts.</p>
+              </div>
+            </div>
+            <div class="s-feat">
+              <div class="s-feat-icon">🧠</div>
+              <div>
+                <h4>Predictive Failure Detection</h4>
+                <p>ML models surface anomalies before they impact production. Get ahead of failures, not behind them.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="reveal reveal-d1">
+          <canvas id="showcase-canvas"></canvas>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════ DASHBOARD MOCKUP ══════════════════════ -->
+  <section id="dashboard" class="section">
+    <div class="container">
+
+      <!-- Section header -->
+      <div class="text-center reveal" style="margin-bottom:clamp(2rem,4vw,3.5rem)">
+        <p class="t-label sec-eyebrow" style="justify-content:center">Dashboard</p>
+        <h2 class="t-head fs-h2 sec-title">
+          Everything in one<br />
+          <span class="grad-cyan">powerful dashboard</span>
+        </h2>
+        <p class="t-body fs-body sec-sub" style="margin:0 auto">
+          Monitor every workflow, track performance metrics, and manage
+          your entire automation stack — all from a single, intuitive interface.
+        </p>
+      </div>
+
+      <!-- Browser mockup wrapper -->
+      <div class="dash-browser reveal reveal-d1">
+        <!-- Fake browser chrome top bar -->
+        <div class="dash-bar">
+          <div class="dash-dot r"></div>
+          <div class="dash-dot y"></div>
+          <div class="dash-dot g"></div>
+          <div class="dash-url">app.digitora.io/dashboard</div>
+        </div>
+        <!-- Canvas draws the actual dashboard UI -->
+        <canvas id="dashboard-canvas"></canvas>
+      </div>
+
+      <!-- Feature pills below dashboard -->
+      <div class="dash-pills reveal reveal-d2" style="justify-content:center; margin-top:2.2rem">
+        <div class="dash-pill"><span class="dash-pill-dot" style="background:#0EA5E9"></span>Real-Time Analytics</div>
+        <div class="dash-pill"><span class="dash-pill-dot" style="background:#10B981"></span>Workflow Health Monitor
+        </div>
+        <div class="dash-pill"><span class="dash-pill-dot" style="background:#6366F1"></span>Team Collaboration</div>
+        <div class="dash-pill"><span class="dash-pill-dot" style="background:#F59E0B"></span>Smart Alerts</div>
+        <div class="dash-pill"><span class="dash-pill-dot" style="background:#EC4899"></span>Audit Logs</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════ STATS ═══ -->
+  <section id="stats" class="section">
+    <div class="container">
+      <div class="text-center reveal">
+        <p class="t-label sec-eyebrow" style="justify-content:center">By The Numbers</p>
+        <h2 class="t-head fs-h2 sec-title">Trusted at scale</h2>
+      </div>
+      <div class="stats-grid reveal reveal-d1">
+        <div class="stat-card">
+          <span class="stat-icon">⚡</span>
+          <div class="stat-num" data-target="3200000000">3.2B</div>
+          <div class="stat-label t-med">Workflows Executed</div>
+          <div class="stat-delta t-label">↑ 41% MoM</div>
+        </div>
+        <div class="stat-card">
+          <span class="stat-icon">✅</span>
+          <div class="stat-num">99.99<span
+              style="-webkit-text-fill-color:var(--accent2);font-size:.7em;vertical-align:super">%</span></div>
+          <div class="stat-label t-med">Uptime SLA</div>
+          <div class="stat-delta t-label">↑ 18 month streak</div>
+        </div>
+        <div class="stat-card">
+          <span class="stat-icon">🚀</span>
+          <div class="stat-num">6ms</div>
+          <div class="stat-label t-med">Avg Trigger Latency</div>
+          <div class="stat-delta t-label">↓ 55% faster</div>
+        </div>
+        <div class="stat-card">
+          <span class="stat-icon">🔗</span>
+          <div class="stat-num">200+</div>
+          <div class="stat-label t-med">Native Integrations</div>
+          <div class="stat-delta t-label">↑ 30 this quarter</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════ PRICING ═══ -->
+  <section id="pricing" class="section">
+    <div class="container">
+      <div class="text-center reveal">
+        <p class="t-label sec-eyebrow" style="justify-content:center">Pricing</p>
+        <h2 class="t-head fs-h2 sec-title">Start free, scale infinitely</h2>
+        <p class="t-body fs-body sec-sub" style="margin:0 auto">Predictable pricing with no surprises. All plans include
+          our core AI features — pay only for what you use.</p>
+      </div>
+      <div class="pricing-grid reveal reveal-d1">
+        <div class="price-card">
+          <p class="t-label price-tier">Starter</p>
+          <div class="price-amt"><sup>$</sup>0</div>
+          <p class="t-body fs-sm price-per">Forever free — no credit card</p>
+          <div class="price-hr"></div>
+          <ul class="price-list t-body fs-sm">
+            <li>5 active workflows</li>
+            <li>1,000 executions / month</li>
+            <li>20 integrations</li>
+            <li>Community support</li>
+            <li class="off">Team collaboration</li>
+            <li class="off">Custom triggers</li>
+          </ul>
+          <button class="btn-plan btn-plan-out">Get Started Free</button>
+        </div>
+        <div class="price-card pop">
+          <div class="price-badge">Most Popular</div>
+          <p class="t-label price-tier">Pro</p>
+          <div class="price-amt"><sup>$</sup>49</div>
+          <p class="t-body fs-sm price-per">per seat / month, billed annually</p>
+          <div class="price-hr"></div>
+          <ul class="price-list t-body fs-sm">
+            <li>Unlimited workflows</li>
+            <li>500K executions / month</li>
+            <li>All 200+ integrations</li>
+            <li>Priority support</li>
+            <li>Team collaboration</li>
+            <li>Custom triggers & webhooks</li>
+          </ul>
+          <button class="btn-plan btn-plan-fill">Start 14-Day Trial</button>
+        </div>
+        <div class="price-card">
+          <p class="t-label price-tier">Enterprise</p>
+          <div class="price-amt" style="font-size:clamp(1.8rem,3.5vw,2.5rem);letter-spacing:-.02em">Custom</div>
+          <p class="t-body fs-sm price-per">Volume pricing available</p>
+          <div class="price-hr"></div>
+          <ul class="price-list t-body fs-sm">
+            <li>Unlimited everything</li>
+            <li>Dedicated infrastructure</li>
+            <li>SSO / SAML / SCIM</li>
+            <li>24/7 dedicated support</li>
+            <li>99.99% uptime SLA</li>
+            <li>Custom integrations</li>
+          </ul>
+          <button class="btn-plan btn-plan-out">Contact Sales →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════ TESTIMONIALS ═══ -->
+  <section id="testimonials" class="section">
+    <div class="container">
+      <div class="text-center reveal">
+        <p class="t-label sec-eyebrow" style="justify-content:center">Testimonials</p>
+        <h2 class="t-head fs-h2 sec-title">Teams love Digitora</h2>
+      </div>
+      <div class="testi-carousel reveal reveal-d1" id="testiCarousel">
+        <button class="testi-nav prev" id="testiPrev">‹</button>
+        <button class="testi-nav next" id="testiNext">›</button>
+        <div class="testi-track" id="testiTrack">
+          <div class="testi-card">
+            <div class="testi-stars">★★★★★</div>
+            <div class="testi-q">"</div>
+            <p class="testi-text">Digitora replaced our entire Zapier + Make stack. The AI workflow builder is genuinely
+              magic — we automated a 6-step client onboarding process in under 20 minutes.</p>
+            <div class="testi-author">
+              <div class="testi-av">MK</div>
+              <div>
+                <div class="testi-name">Marcus Kim</div>
+                <div class="testi-role">CTO, Flowstate Labs</div>
+              </div>
+            </div>
+          </div>
+          <div class="testi-card">
+            <div class="testi-stars">★★★★★</div>
+            <div class="testi-q">"</div>
+            <p class="testi-text">The 3D workflow visualizer alone is worth the price. Our ops team can now actually see
+              what's happening inside complex automations without reading logs.</p>
+            <div class="testi-author">
+              <div class="testi-av">SL</div>
+              <div>
+                <div class="testi-name">Sarah Lin</div>
+                <div class="testi-role">Head of Ops, Orbit.io</div>
+              </div>
+            </div>
+          </div>
+          <div class="testi-card">
+            <div class="testi-stars">★★★★★</div>
+            <div class="testi-q">"</div>
+            <p class="testi-text">We run 800K+ workflow executions per month. Digitora handles it flawlessly — 6ms
+              average latency, zero downtime in 18 months. The reliability is exceptional.</p>
+            <div class="testi-author">
+              <div class="testi-av">AR</div>
+              <div>
+                <div class="testi-name">Amira Rashid</div>
+                <div class="testi-role">VP Engineering, Capsule</div>
+              </div>
+            </div>
+          </div>
+          <div class="testi-card">
+            <div class="testi-stars">★★★★★</div>
+            <div class="testi-q">"</div>
+            <p class="testi-text">Migrated from a custom-built automation system to Digitora in a weekend. The API is
+              clean, the SDKs are well-documented, and support actually responds within the hour.</p>
+            <div class="testi-author">
+              <div class="testi-av">JR</div>
+              <div>
+                <div class="testi-name">James Rowe</div>
+                <div class="testi-role">Founder, Halo DevTools</div>
+              </div>
+            </div>
+          </div>
+          <div class="testi-card">
+            <div class="testi-stars">★★★★★</div>
+            <div class="testi-q">"</div>
+            <p class="testi-text">As a non-technical founder, I can finally understand and modify our automations
+              myself. The natural language builder is a genuine breakthrough for our whole team.</p>
+            <div class="testi-author">
+              <div class="testi-av">NP</div>
+              <div>
+                <div class="testi-name">Nina Patel</div>
+                <div class="testi-role">CEO, Stackline</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="testi-dots" id="testiDots"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════ FAQ ═══ -->
+  <section id="faq" class="section">
+    <div class="container">
+      <div class="reveal">
+        <p class="t-label sec-eyebrow">FAQ</p>
+        <h2 class="t-head fs-h2 sec-title">Common questions</h2>
+      </div>
+      <div class="faq-cols reveal reveal-d1">
+        <div class="faq-item">
+          <div class="faq-q">How is Digitora different from Zapier or Make? <span class="faq-plus">+</span></div>
+          <div class="faq-a">Unlike Zapier and Make, Digitora uses AI to build workflows from natural language — no
+            manual trigger/action mapping. It also offers 3D visual monitoring, enterprise security, and sub-10ms
+            latency that legacy tools can't match.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">Do I need to know how to code? <span class="faq-plus">+</span></div>
+          <div class="faq-a">Not at all. Digitora is designed for non-technical users first. Just describe what you want
+            to automate in plain English and the AI handles the rest. Developers can also use the full API for deeper
+            control.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">What happens if a workflow fails? <span class="faq-plus">+</span></div>
+          <div class="faq-a">Failed runs are automatically retried with exponential backoff. You get instant alerts via
+            email, Slack, or webhook. Every failed step is fully logged so you can debug with one click.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">Is my data secure? <span class="faq-plus">+</span></div>
+          <div class="faq-a">Yes. Digitora is SOC2 Type II certified, GDPR and HIPAA compliant. All data is encrypted in
+            transit (TLS 1.3) and at rest (AES-256). We never use your workflow data for model training.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">Can I migrate existing workflows from another tool? <span class="faq-plus">+</span></div>
+          <div class="faq-a">Yes. We offer guided migration from Zapier, Make, and n8n. Our team provides white-glove
+            migration support for Pro and Enterprise plans — typically completed within 48 hours.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">What's included in the free plan? <span class="faq-plus">+</span></div>
+          <div class="faq-a">The free plan includes 5 active workflows, 1,000 executions per month, and 20 integrations
+            — plenty to get started. No credit card required and no time limit.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════ CTA ═══ -->
+  <section id="cta" class="section">
+    <canvas id="cta-canvas"></canvas>
+    <div class="cta-glow"></div>
+    <div class="container">
+      <div class="cta-inner reveal">
+        <p class="t-label sec-eyebrow" style="justify-content:center">Start Today</p>
+        <h2 class="t-display fs-h2 cta-title">
+          Your next workflow<br />
+          <span class="grad-cyan">builds itself.</span>
+        </h2>
+        <p class="cta-sub t-body">Join 12,000+ teams who automated their most repetitive work with Digitora. Free
+          forever — upgrade only when you're ready.</p>
+        <div class="cta-btns">
+          <a href="#pricing" class="btn btn-primary">Start Free — No Card Needed <span class="arrow">→</span></a>
+          <a href="#" class="btn btn-ghost">Book a Demo</a>
+        </div>
+        <p class="cta-note t-label">No credit card · 5 workflows free forever · Cancel anytime</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════ FOOTER ═══ -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="logo footer-brand">Digit<span class="logo-dot">.</span>ora</div>
+          <p class="footer-desc t-body">The AI workflow automation platform for teams that move fast.</p>
+          <div class="footer-newsletter">
+            <p class="t-label fs-xs" style="color:var(--text3)">Get product updates</p>
+            <div class="newsletter-row">
+              <input class="newsletter-input" type="email" placeholder="you@company.com" />
+              <button class="btn-sub">Subscribe</button>
+            </div>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h5>Product</h5>
+          <ul class="footer-links">
+            <li><a href="#">Features</a></li>
+            <li><a href="#">Pricing</a></li>
+            <li><a href="#">Changelog</a></li>
+            <li><a href="#">Roadmap</a></li>
+            <li><a href="#">Status</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Developers</h5>
+          <ul class="footer-links">
+            <li><a href="#">Documentation</a></li>
+            <li><a href="#">API Reference</a></li>
+            <li><a href="#">SDKs</a></li>
+            <li><a href="#">GitHub</a></li>
+            <li><a href="#">Community</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Company</h5>
+          <ul class="footer-links">
+            <li><a href="about.html">About</a></li>
+            <li><a href="#">Blog</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="#">Privacy</a></li>
+            <li><a href="#">Terms</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom t-body fs-xs">
+        <span style="color:var(--text3)">© 2025 Digitora, Inc. All rights reserved.</span>
+        <div class="footer-socials">
+          <a href="#" class="soc">𝕏</a>
+          <a href="#" class="soc">in</a>
+          <a href="#" class="soc">gh</a>
+          <a href="#" class="soc">yt</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ═══════════════════════════════════ SCRIPTS ═══ -->
+  <!-- Vendor -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+  <!-- Page Scripts -->
+  <script src="assets/js/home.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,37 @@
+================================================================================
+  FLOWSYNC AI — CHANGELOG
+================================================================================
+
+  Version  Date          Notes
+  ───────  ────────────  ──────────────────────────────────────────────────────
+
+  1.0.0    2025-07-01    Initial release
+                         ─────────────────────────────────────────────────────
+                         NEW
+                         • 6 fully responsive HTML pages (index, about,
+                           features, pricing, contact, 404)
+                         • Dark / Light theme toggle with instant CSS variable
+                           swap — no page reload required
+                         • Three.js r128 hero 3D icosahedron with 5 orbital
+                           rings, floating icon nodes, particle field, and
+                           mouse parallax
+                         • Three.js particle canvas behind Hero and CTA sections
+                         • Canvas 2D live workflow diagram (Showcase section)
+                           with animated data packets and theme awareness
+                         • Canvas 2D SaaS dashboard mockup (Features section)
+                           with animated area chart draw-in
+                         • GSAP 3.12.2 ScrollTrigger scroll-reveal on all
+                           sections (fade + slide-up)
+                         • GSAP stat number count-up animation
+                         • Feature card 3D CSS tilt on mousemove
+                         • Testimonial carousel — auto-slide, dot indicators,
+                           prev/next arrows, touch/swipe, pause on hover
+                         • FAQ accordion with smooth CSS max-height transition
+                         • Sticky nav with scroll shadow
+                         • Mobile hamburger menu (fullscreen dropdown)
+                         • Responsive across 4 breakpoints:
+                           ≤1440px, ≤1024px, ≤768px, ≤480px
+                         • Netlify _redirects for clean URLs
+                         • Custom 404 page with interactive particle canvas
+
+================================================================================

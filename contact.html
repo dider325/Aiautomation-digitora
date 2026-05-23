@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<!--
+=======================================================================
+  DIGITORA — AI Workflow Automation Platform
+  Contact Page (contact.html)
+=======================================================================
+  SECTIONS
+  --------
+  1. Navigation   — Fixed nav with dark/light toggle
+  2. Hero         — Contact page headline
+  3. Contact Grid — Form (left) + Info cards (right)
+  4. Offices      — 3 office location cards
+  5. FAQ          — Contact-specific questions
+  6. Footer
+=======================================================================
+-->
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Contact — Digitora</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="assets/css/contact.css"/>
+</head>
+<body>
+
+<!-- ══════════════════════ NAV ══════════════════════ -->
+<nav id="nav">
+  <div class="container nav-inner">
+    <a href="index.html" class="logo">Digit<span class="logo-dot">.</span>ora</a>
+    <ul class="nav-links">
+      <li><a href="index.html#features">Features</a></li>
+      <li><a href="pricing.html">Pricing</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html" class="active">Contact</a></li>
+    </ul>
+    <div class="nav-right">
+      <div class="toggle-switch">
+        <label class="switch-label">
+          <input type="checkbox" class="checkbox" id="themeCheckbox"/>
+          <span class="slider"></span>
+        </label>
+      </div>
+      </div>
+      <a href="#" class="btn btn-ghost btn-sm desktop-only" style="padding:9px 22px;font-size:.85rem;border:1.5px solid var(--border2);color:var(--text);background:transparent;border-radius:999px;font-weight:700;text-decoration:none;display:inline-flex;align-items:center;">Sign In</a>
+      <a href="pricing.html" class="btn btn-primary" style="padding:9px 22px;font-size:.85rem;">Get Started</a>
+      <button class="ham" id="ham"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+<div class="mob-menu" id="mobMenu">
+  <a href="index.html#features">Features</a>
+  <a href="pricing.html">Pricing</a>
+  <a href="about.html">About</a>
+  <a href="contact.html">Contact</a>
+  <div class="mob-ctas">
+    <a href="#" class="btn btn-ghost" style="flex:1;justify-content:center;padding:9px 22px;font-size:.85rem;border:1.5px solid var(--border2);color:var(--text);background:transparent;border-radius:999px;font-weight:700;text-decoration:none;display:inline-flex;align-items:center;">Sign In</a>
+    <a href="pricing.html" class="btn btn-primary" style="flex:1;justify-content:center;padding:9px 22px;font-size:.85rem;">Get Started</a>
+  </div>
+</div>
+
+<!-- ══════════════════════ HERO ══════════════════════ -->
+<section id="contact-hero">
+  <div class="hero-glow" style="width:500px;height:350px;background:var(--accent);opacity:.07;top:-80px;left:50%;transform:translateX(-50%)"></div>
+  <div class="hero-glow" style="width:280px;height:280px;background:var(--indigo);opacity:.08;top:0;right:8%"></div>
+  <div class="container">
+    <div class="contact-hero-inner">
+      <p class="t-label reveal" style="color:var(--accent2);letter-spacing:.16em;margin-bottom:1rem">Get In Touch</p>
+      <h1 class="t-display fs-hero reveal reveal-d1">
+        We'd love to<br/>
+        <span class="grad-cyan">hear from you.</span>
+      </h1>
+      <p class="t-body fs-body reveal reveal-d1" style="color:var(--text2);margin:.9rem auto 0;max-width:480px;line-height:1.8">
+        Whether you have a question, want a demo, or are ready to talk enterprise — our team responds within hours.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════ CONTACT MAIN ══════════════════════ -->
+<section id="contact-main" class="section" style="padding-top:clamp(2rem,4vw,3rem)">
+  <div class="container">
+    <div class="contact-grid">
+
+      <!-- LEFT: Form -->
+      <div class="form-card reveal">
+        <h2 class="t-head" style="font-size:1.3rem;margin-bottom:.4rem">Send us a message</h2>
+        <p class="t-body fs-sm" style="color:var(--text2);margin-bottom:1.8rem">Fill in the form and we'll get back to you within 4 hours.</p>
+
+        <form id="contactForm" novalidate>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">First name <span>*</span></label>
+              <input type="text" class="form-input" placeholder="Alex" required/>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Last name <span>*</span></label>
+              <input type="text" class="form-input" placeholder="Kim" required/>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Work email <span>*</span></label>
+            <input type="email" class="form-input" placeholder="alex@company.com" required/>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Company</label>
+              <input type="text" class="form-input" placeholder="Acme Corp"/>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Team size</label>
+              <select class="form-select">
+                <option value="" disabled selected>Select size</option>
+                <option>Just me</option>
+                <option>2–10</option>
+                <option>11–50</option>
+                <option>51–200</option>
+                <option>200+</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">What can we help with? <span>*</span></label>
+            <select class="form-select" required>
+              <option value="" disabled selected>Choose a topic</option>
+              <option>Product demo</option>
+              <option>Enterprise pricing</option>
+              <option>Technical question</option>
+              <option>Partnership</option>
+              <option>Billing & account</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Message <span>*</span></label>
+            <textarea class="form-textarea" placeholder="Tell us about your workflow automation needs..." required></textarea>
+          </div>
+          <div class="form-footer">
+            <p class="form-note">By submitting, you agree to our <a href="#" style="color:var(--accent2)">Privacy Policy</a>. We'll never spam you.</p>
+            <button type="submit" class="btn-submit">
+              Send Message <span style="font-size:1rem">→</span>
+            </button>
+          </div>
+        </form>
+
+        <!-- Success state (shown after submit) -->
+        <div class="form-success" id="formSuccess">
+          <div class="success-icon">✓</div>
+          <h3 class="t-head" style="font-size:1.2rem;margin-bottom:.6rem">Message sent!</h3>
+          <p class="t-body fs-sm" style="color:var(--text2)">We've received your message and will get back to you within 4 hours during business hours.</p>
+        </div>
+      </div>
+
+      <!-- RIGHT: Info cards -->
+      <div class="info-stack reveal reveal-d1">
+
+        <div class="info-card">
+          <div class="info-icon">💬</div>
+          <div>
+            <div class="info-title">Chat with sales</div>
+            <p class="info-body">Talk to our team about your needs, get a personalized demo, and explore Enterprise options.</p>
+            <span class="response-badge"><span class="response-dot"></span> Avg. response: 2 hours</span>
+          </div>
+        </div>
+
+        <div class="info-card">
+          <div class="info-icon">🛠️</div>
+          <div>
+            <div class="info-title">Technical support</div>
+            <p class="info-body">Having issues with your workflows or integrations? Our engineering team is here to help.</p>
+            <a href="#" class="info-link">Open a support ticket →</a>
+          </div>
+        </div>
+
+        <div class="info-card">
+          <div class="info-icon">📖</div>
+          <div>
+            <div class="info-title">Documentation</div>
+            <p class="info-body">Find answers in our detailed docs — API reference, guides, and tutorials for every feature.</p>
+            <a href="#" class="info-link">Browse docs →</a>
+          </div>
+        </div>
+
+        <div class="info-card">
+          <div class="info-icon">🌐</div>
+          <div>
+            <div class="info-title">Follow us</div>
+            <p class="info-body">Stay up to date with product updates, tips, and automation inspiration.</p>
+            <div class="social-row">
+              <a href="#" class="social-chip">𝕏 Twitter</a>
+              <a href="#" class="social-chip">in LinkedIn</a>
+              <a href="#" class="social-chip">gh GitHub</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════ OFFICES ══════════════════════ -->
+<section id="offices" class="section">
+  <div class="container">
+    <div class="text-center reveal">
+      <p class="t-label" style="color:var(--accent2);letter-spacing:.16em;margin-bottom:.8rem">Our Offices</p>
+      <h2 class="t-head fs-h2">Find us around the world</h2>
+    </div>
+    <div class="offices-grid reveal reveal-d1">
+
+      <div class="office-card">
+        <div class="office-map">
+          <div class="office-pin"><span>📍</span></div>
+        </div>
+        <div class="office-body">
+          <div class="office-city"><span class="office-flag">🇺🇸</span> San Francisco</div>
+          <div class="office-role t-label">Headquarters</div>
+          <p class="office-addr t-body fs-sm">548 Market St, Suite 12000<br/>San Francisco, CA 94104</p>
+          <a href="/cdn-cgi/l/email-protection#066e636a6a6946626f616f72697467286f69" class="office-email"><span class="__cf_email__" data-cfemail="9ff7faf3f3f0dffbf6f8f6ebf0edfeb1f6f0">[email&#160;protected]</span></a>
+        </div>
+      </div>
+
+      <div class="office-card">
+        <div class="office-map">
+          <div class="office-pin"><span>📍</span></div>
+        </div>
+        <div class="office-body">
+          <div class="office-city"><span class="office-flag">🇬🇧</span> London</div>
+          <div class="office-role t-label">EMEA Office</div>
+          <p class="office-addr t-body fs-sm">1 Canada Square, Canary Wharf<br/>London, E14 5AB</p>
+          <a href="/cdn-cgi/l/email-protection#0d6860686c4d69646a6479627f6c236462" class="office-email"><span class="__cf_email__" data-cfemail="f0959d9591b094999799849f8291de999f">[email&#160;protected]</span></a>
+        </div>
+      </div>
+
+      <div class="office-card">
+        <div class="office-map">
+          <div class="office-pin"><span>📍</span></div>
+        </div>
+        <div class="office-body">
+          <div class="office-city"><span class="office-flag">🇸🇬</span> Singapore</div>
+          <div class="office-role t-label">APAC Office</div>
+          <p class="office-addr t-body fs-sm">1 Raffles Place, #20-61<br/>Singapore 048616</p>
+          <a href="/cdn-cgi/l/email-protection#4d2c3d2c2e0d29242a2439223f2c632422" class="office-email"><span class="__cf_email__" data-cfemail="ed8c9d8c8ead89848a8499829f8cc38482">[email&#160;protected]</span></a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════ FAQ ══════════════════════ -->
+<section id="contact-faq" class="section">
+  <div class="container">
+    <div class="text-center reveal">
+      <p class="t-label" style="color:var(--accent2);letter-spacing:.16em;margin-bottom:.8rem">FAQ</p>
+      <h2 class="t-head fs-h2">Common questions</h2>
+    </div>
+    <div class="faq-cols reveal reveal-d1">
+      <div class="faq-item">
+        <div class="faq-q">How quickly will you respond? <span class="faq-plus">+</span></div>
+        <div class="faq-a">Our sales team responds within 2 hours on business days. Technical support tickets are acknowledged within 30 minutes for Pro plans and 15 minutes for Enterprise.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Can I schedule a live demo? <span class="faq-plus">+</span></div>
+        <div class="faq-a">Absolutely. Select "Product demo" in the form above and we'll send you a calendar link to book a 30-minute personalized walkthrough with a product specialist.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Do you offer phone support? <span class="faq-plus">+</span></div>
+        <div class="faq-a">Phone support is available for Enterprise customers. All other plans receive support via email and live chat. Enterprise customers also get a dedicated Slack channel.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">I'm interested in a partnership — who do I contact? <span class="faq-plus">+</span></div>
+        <div class="faq-a">Select "Partnership" in the topic dropdown above. Our partnerships team reviews all inquiries and will get back to you within 1–2 business days.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════ FOOTER ══════════════════════ -->
+<footer>
+  <div class="container">
+    <div class="footer-bottom t-body fs-xs">
+      <a href="index.html" class="logo" style="font-size:1.2rem">Digit<span class="logo-dot">.</span>ora</a>
+      <div class="footer-links-row">
+        <a href="index.html">Home</a>
+        <a href="index.html#features">Features</a>
+        <a href="pricing.html">Pricing</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a href="#">Privacy</a>
+        <a href="#">Terms</a>
+      </div>
+      <div class="footer-socials">
+        <a href="#" class="soc">𝕏</a>
+        <a href="#" class="soc">in</a>
+        <a href="#" class="soc">gh</a>
+      </div>
+    </div>
+    <p class="t-body fs-xs" style="color:var(--text3);text-align:center;margin-top:1.5rem">© 2025 Digitora, Inc. All rights reserved.</p>
+  </div>
+</footer>
+
+<!-- ══════════════════════ SCRIPTS ══════════════════════ -->
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script>
+  <script src="assets/js/contact.js"></script>
+</body>
+</html>

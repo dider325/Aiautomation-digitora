@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<!--
+=======================================================================
+  DIGITORA — AI Workflow Automation Platform
+  Features Page (features.html)
+=======================================================================
+  SECTIONS
+  --------
+  1. Navigation     — Fixed nav with dark/light toggle
+  2. Hero           — Features page headline + category tabs
+  3. Core Features  — 6 detailed feature cards with icons
+  4. Deep Dive      — 3 spotlight sections (alternating layout)
+  5. Integrations   — Integration logos grid
+  6. CTA            — Bottom conversion section
+  7. Footer
+=======================================================================
+-->
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Features — Digitora</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="assets/css/features.css"/>
+</head>
+<body>
+
+<!-- ════════════════════ NAV ════════════════════ -->
+<nav id="nav">
+  <div class="container nav-inner">
+    <a href="index.html" class="logo">Digit<span class="logo-dot">.</span>ora</a>
+    <ul class="nav-links">
+      <li><a href="features.html" class="active">Features</a></li>
+      <li><a href="pricing.html">Pricing</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <div class="nav-right">
+      <div class="toggle-switch">
+        <label class="switch-label">
+          <input type="checkbox" class="checkbox" id="themeCheckbox"/>
+          <span class="slider"></span>
+        </label>
+      </div>
+      </div>
+      <a href="#" class="btn btn-ghost btn-sm desktop-only">Sign In</a>
+      <a href="pricing.html" class="btn btn-primary btn-sm">Get Started</a>
+      <button class="ham" id="ham"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+<div class="mob-menu" id="mobMenu">
+  <a href="features.html">Features</a>
+  <a href="pricing.html">Pricing</a>
+  <a href="about.html">About</a>
+  <a href="contact.html">Contact</a>
+  <div class="mob-ctas">
+    <a href="#" class="btn btn-ghost btn-sm">Sign In</a>
+    <a href="pricing.html" class="btn btn-primary btn-sm">Get Started</a>
+  </div>
+</div>
+
+<!-- ════════════════════ HERO ════════════════════ -->
+<section id="feat-hero">
+  <div class="hero-glow" style="width:500px;height:400px;background:var(--accent);opacity:.08;top:-80px;left:50%;transform:translateX(-50%)"></div>
+  <div class="hero-glow" style="width:300px;height:300px;background:var(--indigo);opacity:.08;top:0;right:6%"></div>
+  <div class="container">
+    <div class="feat-hero-inner">
+      <p class="t-label reveal" style="color:var(--accent2);letter-spacing:.16em;margin-bottom:1rem">Platform Features</p>
+      <h1 class="t-display fs-hero reveal reveal-d1">
+        Everything you need to<br/>
+        <span class="grad-cyan">automate at scale.</span>
+      </h1>
+      <p class="t-body fs-body reveal reveal-d1" style="color:var(--text2);margin:.9rem auto 0;max-width:520px;line-height:1.8">
+        Digitora replaces a dozen disconnected tools with one intelligent platform — built for the way modern teams actually work.
+      </p>
+      <!-- Category filter tabs -->
+      <div class="feat-tabs reveal reveal-d2">
+        <button class="feat-tab active" data-cat="all">All Features</button>
+        <button class="feat-tab" data-cat="ai">AI & Automation</button>
+        <button class="feat-tab" data-cat="integrations">Integrations</button>
+        <button class="feat-tab" data-cat="analytics">Analytics</button>
+        <button class="feat-tab" data-cat="security">Security</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════ FEATURE CARDS ════════════════════ -->
+<section id="feat-grid" class="section" style="padding-top:clamp(2rem,4vw,3rem)">
+  <div class="container">
+    <div class="feat-cards">
+
+      <!-- AI Workflow Builder -->
+      <div class="feat-card reveal" data-cat="ai">
+        <div class="feat-tag">⚡ AI Core</div>
+        <div class="feat-icon">🤖</div>
+        <h3 class="t-head fs-h3 feat-title">AI Workflow Builder</h3>
+        <p class="t-body fs-sm feat-desc">Describe what you want automated in plain English. Digitora's AI maps your intent to a working workflow in seconds — no coding, no drag-and-drop diagrams.</p>
+        <ul class="feat-bullets">
+          <li>Natural language to workflow in &lt;10s</li>
+          <li>Multi-step logic & conditional branches</li>
+          <li>Auto-retry with exponential backoff</li>
+          <li>Version history & rollback</li>
+        </ul>
+      </div>
+
+      <!-- 200+ Integrations -->
+      <div class="feat-card reveal reveal-d1" data-cat="integrations">
+        <div class="feat-tag">🔗 Integrations</div>
+        <div class="feat-icon">🌐</div>
+        <h3 class="t-head fs-h3 feat-title">200+ Native Connectors</h3>
+        <p class="t-body fs-sm feat-desc">Connect Slack, GitHub, Salesforce, HubSpot, Stripe, and 200+ more services with one click. OAuth handled automatically — no API keys to manage manually.</p>
+        <ul class="feat-bullets">
+          <li>One-click OAuth for all services</li>
+          <li>Real-time sync & webhooks</li>
+          <li>Custom REST/GraphQL connectors</li>
+          <li>On-prem connector agent</li>
+        </ul>
+      </div>
+
+      <!-- Real-Time Analytics -->
+      <div class="feat-card reveal reveal-d2" data-cat="analytics">
+        <div class="feat-tag">📊 Analytics</div>
+        <div class="feat-icon">📈</div>
+        <h3 class="t-head fs-h3 feat-title">Real-Time Observability</h3>
+        <p class="t-body fs-sm feat-desc">Every workflow run is logged, traced, and visualized. Spot failures before they impact your team with sub-second alerting and full execution replay.</p>
+        <ul class="feat-bullets">
+          <li>Full execution trace & replay</li>
+          <li>Custom dashboards & KPI tracking</li>
+          <li>Slack/email/PagerDuty alerts</li>
+          <li>Anomaly detection with ML</li>
+        </ul>
+      </div>
+
+      <!-- Enterprise Security -->
+      <div class="feat-card reveal" data-cat="security">
+        <div class="feat-tag">🔐 Security</div>
+        <div class="feat-icon">🛡️</div>
+        <h3 class="t-head fs-h3 feat-title">Enterprise-Grade Security</h3>
+        <p class="t-body fs-sm feat-desc">SOC2 Type II certified. RBAC, SSO, audit logs, and end-to-end encryption. Your data never leaves your region — GDPR and HIPAA compliant out of the box.</p>
+        <ul class="feat-bullets">
+          <li>SOC2 Type II & HIPAA compliant</li>
+          <li>SSO / SAML / SCIM provisioning</li>
+          <li>End-to-end AES-256 encryption</li>
+          <li>Full audit log & data residency</li>
+        </ul>
+      </div>
+
+      <!-- API & Developer Tools -->
+      <div class="feat-card reveal reveal-d1" data-cat="ai">
+        <div class="feat-tag">⚙️ Developer</div>
+        <div class="feat-icon">📡</div>
+        <h3 class="t-head fs-h3 feat-title">Headless API Mode</h3>
+        <p class="t-body fs-sm feat-desc">Trigger any workflow via REST or GraphQL. SDKs for TypeScript, Python, Go, and Ruby. Full OpenAPI spec, Postman collection, and interactive docs included.</p>
+        <ul class="feat-bullets">
+          <li>REST + GraphQL API</li>
+          <li>TypeScript, Python, Go, Ruby SDKs</li>
+          <li>OpenAPI 3.0 spec + Postman</li>
+          <li>CLI for local development</li>
+        </ul>
+      </div>
+
+      <!-- Global Edge -->
+      <div class="feat-card reveal reveal-d2" data-cat="ai">
+        <div class="feat-tag">🌍 Infrastructure</div>
+        <div class="feat-icon">⚡</div>
+        <h3 class="t-head fs-h3 feat-title">Global Edge Execution</h3>
+        <p class="t-body fs-sm feat-desc">Run workflows across 38 global regions. Auto-scaling handles millions of executions per day with 99.99% uptime SLA and sub-10ms average trigger latency.</p>
+        <ul class="feat-bullets">
+          <li>38 regions, 6ms avg latency</li>
+          <li>Auto-scale to millions of runs</li>
+          <li>99.99% uptime SLA guaranteed</li>
+          <li>Zero-downtime deployments</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════ DEEP DIVE SPOTLIGHTS ════════════════════ -->
+<section id="deep-dive" class="section">
+  <div class="container">
+
+    <!-- Spotlight 1: AI Builder -->
+    <div class="spotlight reveal">
+      <div class="spot-content">
+        <p class="t-label sec-eyebrow">AI Workflow Builder</p>
+        <h2 class="t-head fs-h2 spot-title">Build workflows by<br/>describing them.</h2>
+        <p class="t-body fs-body spot-desc">Stop wrestling with drag-and-drop editors. Just tell Digitora what you want to automate — our AI generates the full workflow, including logic, error handling, and integrations, in under 10 seconds.</p>
+        <ul class="spot-list">
+          <li><span class="spot-check">✓</span>Natural language input — no technical jargon required</li>
+          <li><span class="spot-check">✓</span>AI suggests optimizations and catches common mistakes</li>
+          <li><span class="spot-check">✓</span>Edit generated workflows visually or in code</li>
+          <li><span class="spot-check">✓</span>Test in sandbox mode before going live</li>
+        </ul>
+        <a href="pricing.html" class="btn btn-primary btn-sm">Start Building Free <span class="arrow">→</span></a>
+      </div>
+      <div class="spot-visual">
+        <div class="spot-card">
+          <div class="spot-card-top"></div>
+          <div class="spot-card-body">
+            <p class="t-label fs-xs" style="color:var(--text3);margin-bottom:1rem">Recent AI-generated workflows</p>
+            <div class="spot-row">
+              <div class="spot-row-icon">📧</div>
+              <span class="spot-row-label">Lead nurture email sequence</span>
+              <span class="spot-row-badge badge-green">Live</span>
+            </div>
+            <div class="spot-row">
+              <div class="spot-row-icon">🔔</div>
+              <span class="spot-row-label">Slack alert on payment failure</span>
+              <span class="spot-row-badge badge-green">Live</span>
+            </div>
+            <div class="spot-row">
+              <div class="spot-row-icon">📊</div>
+              <span class="spot-row-label">Weekly sales report generator</span>
+              <span class="spot-row-badge badge-cyan">Scheduled</span>
+            </div>
+            <div class="spot-row">
+              <div class="spot-row-icon">🤝</div>
+              <span class="spot-row-label">CRM contact sync on signup</span>
+              <span class="spot-row-badge badge-amber">Building...</span>
+            </div>
+          </div>
+        </div>
+        <div class="spot-stat">
+          <div class="spot-stat-num">10s</div>
+          <div class="spot-stat-label">avg time to<br/>first workflow</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Spotlight 2: Analytics (reversed) -->
+    <div class="spotlight reverse reveal">
+      <div class="spot-content">
+        <p class="t-label sec-eyebrow">Real-Time Analytics</p>
+        <h2 class="t-head fs-h2 spot-title">See every run.<br/>Fix issues instantly.</h2>
+        <p class="t-body fs-body spot-desc">Every execution is logged with full context — inputs, outputs, timing, and errors. Use our 3D workflow map to visualize exactly where things went wrong and replay any run with one click.</p>
+        <ul class="spot-list">
+          <li><span class="spot-check">✓</span>Sub-second failure detection with instant alerts</li>
+          <li><span class="spot-check">✓</span>Full execution replay for debugging</li>
+          <li><span class="spot-check">✓</span>Custom dashboards for any KPI</li>
+          <li><span class="spot-check">✓</span>ML-powered anomaly detection</li>
+        </ul>
+        <a href="pricing.html" class="btn btn-ghost btn-sm">View Pricing <span class="arrow">→</span></a>
+      </div>
+      <div class="spot-visual">
+        <div class="spot-card">
+          <div class="spot-card-top" style="background:linear-gradient(90deg,var(--green),var(--accent))"></div>
+          <div class="spot-card-body">
+            <p class="t-label fs-xs" style="color:var(--text3);margin-bottom:1rem">Execution health — last 24 hours</p>
+            <div class="spot-row">
+              <div class="spot-row-icon" style="background:linear-gradient(135deg,var(--green),var(--accent))">✓</div>
+              <span class="spot-row-label">Total executions</span>
+              <span class="spot-row-badge badge-green">48,291</span>
+            </div>
+            <div class="spot-row">
+              <div class="spot-row-icon" style="background:linear-gradient(135deg,var(--accent),var(--indigo))">⚡</div>
+              <span class="spot-row-label">Avg latency</span>
+              <span class="spot-row-badge badge-cyan">6.2ms</span>
+            </div>
+            <div class="spot-row">
+              <div class="spot-row-icon" style="background:linear-gradient(135deg,var(--green),var(--indigo))">📈</div>
+              <span class="spot-row-label">Success rate</span>
+              <span class="spot-row-badge badge-green">99.97%</span>
+            </div>
+            <div class="spot-row">
+              <div class="spot-row-icon" style="background:linear-gradient(135deg,var(--amber),#f97316)">⚠</div>
+              <span class="spot-row-label">Alerts triggered</span>
+              <span class="spot-row-badge badge-amber">2</span>
+            </div>
+          </div>
+        </div>
+        <div class="spot-stat">
+          <div class="spot-stat-num">99.99%</div>
+          <div class="spot-stat-label">uptime over<br/>18 months</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Spotlight 3: Security -->
+    <div class="spotlight reveal">
+      <div class="spot-content">
+        <p class="t-label sec-eyebrow">Enterprise Security</p>
+        <h2 class="t-head fs-h2 spot-title">Built for teams that<br/>can't compromise.</h2>
+        <p class="t-body fs-body spot-desc">Security isn't a feature — it's the foundation. Digitora is SOC2 Type II certified, HIPAA compliant, and built with a zero-trust architecture. Your data never leaves your region.</p>
+        <ul class="spot-list">
+          <li><span class="spot-check">✓</span>SOC2 Type II & HIPAA certified</li>
+          <li><span class="spot-check">✓</span>SSO via SAML 2.0, SCIM provisioning</li>
+          <li><span class="spot-check">✓</span>TLS 1.3 in transit, AES-256 at rest</li>
+          <li><span class="spot-check">✓</span>Data residency: US, EU, APAC</li>
+        </ul>
+        <a href="contact.html" class="btn btn-primary btn-sm">Talk to Security Team <span class="arrow">→</span></a>
+      </div>
+      <div class="spot-visual">
+        <div class="spot-card">
+          <div class="spot-card-top" style="background:linear-gradient(90deg,var(--indigo),var(--pink))"></div>
+          <div class="spot-card-body">
+            <p class="t-label fs-xs" style="color:var(--text3);margin-bottom:1rem">Security & compliance status</p>
+            <div class="spot-row">
+              <div class="spot-row-icon" style="background:linear-gradient(135deg,var(--green),#059669)">🔒</div>
+              <span class="spot-row-label">SOC 2 Type II</span>
+              <span class="spot-row-badge badge-green">Certified</span>
+            </div>
+            <div class="spot-row">
+              <div class="spot-row-icon" style="background:linear-gradient(135deg,var(--indigo),var(--indigo2))">🏥</div>
+              <span class="spot-row-label">HIPAA</span>
+              <span class="spot-row-badge badge-green">Compliant</span>
+            </div>
+            <div class="spot-row">
+              <div class="spot-row-icon" style="background:linear-gradient(135deg,var(--accent),var(--indigo))">🇪🇺</div>
+              <span class="spot-row-label">GDPR</span>
+              <span class="spot-row-badge badge-green">Compliant</span>
+            </div>
+            <div class="spot-row">
+              <div class="spot-row-icon" style="background:linear-gradient(135deg,var(--amber),#d97706)">🛡️</div>
+              <span class="spot-row-label">Pen Test</span>
+              <span class="spot-row-badge badge-cyan">Q1 2025</span>
+            </div>
+          </div>
+        </div>
+        <div class="spot-stat">
+          <div class="spot-stat-num">0</div>
+          <div class="spot-stat-label">security<br/>breaches ever</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ════════════════════ INTEGRATIONS ════════════════════ -->
+<section id="integrations" class="section">
+  <div class="container">
+    <div class="text-center reveal">
+      <p class="t-label" style="color:var(--accent2);letter-spacing:.16em;margin-bottom:.8rem">Integrations</p>
+      <h2 class="t-head fs-h2">Connects with everything<br/>your team already uses</h2>
+    </div>
+
+    <!-- Scrolling integrations -->
+    <!-- Curved arc marquee — chips positioned along arc by JS -->
+    <div class="integ-arc-wrap reveal reveal-d1" id="integArc">
+      <!-- JS injects chips here and animates them along a curve -->
+    </div>
+
+    <!-- Integration stats -->
+    <div class="integ-stats reveal reveal-d1">
+      <div class="integ-stat">
+        <div class="integ-stat-num">200+</div>
+        <div class="integ-stat-label t-med">Native Integrations</div>
+        <div class="integ-stat-sub t-label">30 new this quarter</div>
+      </div>
+      <div class="integ-stat">
+        <div class="integ-stat-num">1-click</div>
+        <div class="integ-stat-label t-med">OAuth Setup</div>
+        <div class="integ-stat-sub t-label">No API keys needed</div>
+      </div>
+      <div class="integ-stat">
+        <div class="integ-stat-num">∞</div>
+        <div class="integ-stat-label t-med">Custom Connectors</div>
+        <div class="integ-stat-sub t-label">Via REST or GraphQL</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════ CTA ════════════════════ -->
+<section id="feat-cta" class="section">
+  <div class="container">
+    <div class="feat-cta-inner reveal">
+      <p class="t-label" style="color:var(--accent2);letter-spacing:.16em;margin-bottom:1rem;display:block">Get Started</p>
+      <h2 class="t-display fs-h2" style="margin-bottom:1rem">
+        Ready to see it<br/>
+        <span class="grad-cyan">in action?</span>
+      </h2>
+      <p class="t-body fs-body" style="color:var(--text2);margin:0 auto 2.5rem;max-width:480px">
+        Start free in 60 seconds. No credit card, no setup fees — just powerful automation from day one.
+      </p>
+      <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;margin-bottom:2rem">
+        <a href="pricing.html" class="btn btn-primary">Start Free <span class="arrow">→</span></a>
+        <a href="contact.html" class="btn btn-ghost">Book a Demo</a>
+      </div>
+      <p class="t-label fs-xs" style="color:var(--text3)">Free forever · No credit card · Setup in 5 minutes</p>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════ FOOTER ════════════════════ -->
+<footer>
+  <div class="container">
+    <div class="footer-bottom t-body fs-xs">
+      <a href="index.html" class="logo" style="font-size:1.2rem">Digit<span class="logo-dot">.</span>ora</a>
+      <div class="footer-links-row">
+        <a href="index.html">Home</a>
+        <a href="features.html">Features</a>
+        <a href="pricing.html">Pricing</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a href="#">Privacy</a>
+        <a href="#">Terms</a>
+      </div>
+      <div class="footer-socials">
+        <a href="#" class="soc">𝕏</a>
+        <a href="#" class="soc">in</a>
+        <a href="#" class="soc">gh</a>
+      </div>
+    </div>
+    <p class="t-body fs-xs" style="color:var(--text3);text-align:center;margin-top:1.5rem">© 2025 Digitora, Inc. All rights reserved.</p>
+  </div>
+</footer>
+
+<!-- ════════════════════ SCRIPTS ════════════════════ -->
+  <script src="assets/js/features.js"></script>
+</body>
+</html>

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<!--
+=======================================================================
+  DIGITORA — AI Workflow Automation Platform
+  404 Error Page (404.html)
+=======================================================================
+  DESCRIPTION
+  -----------
+  Custom 404 page with:
+  - Full-screen centered layout
+  - Three.js animated particle background
+  - Large animated "404" number
+  - Helpful navigation links back to the site
+  - Dark/Light mode toggle
+=======================================================================
+-->
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>404 — Page Not Found · Digitora</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800;12..96,900&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="assets/css/404.css"/>
+</head>
+<body>
+
+<!-- Three.js canvas bg -->
+<canvas id="bg-canvas"></canvas>
+
+<!-- Glow orbs -->
+<div class="glow-orb" style="width:500px;height:500px;background:var(--accent);opacity:.08;top:-100px;left:-100px;animation-delay:0s"></div>
+<div class="glow-orb" style="width:400px;height:400px;background:var(--indigo);opacity:.09;bottom:-80px;right:-80px;animation-delay:-5s"></div>
+<div class="glow-orb" style="width:250px;height:250px;background:var(--accent2);opacity:.06;top:40%;left:15%;animation-delay:-2.5s"></div>
+
+<!-- Nav -->
+<nav id="nav">
+  <a href="index.html" class="logo">Digit<span class="logo-dot">.</span>ora</a>
+  <div class="nav-right">
+    <div class="toggle-switch">
+        <label class="switch-label">
+          <input type="checkbox" class="checkbox" id="themeCheckbox"/>
+          <span class="slider"></span>
+        </label>
+      </div>
+    </div>
+    <a href="index.html" class="btn btn-primary" style="padding:8px 20px;font-size:.82rem">← Back to Home</a>
+  </div>
+</nav>
+
+<!-- Main 404 content -->
+<div class="page-center">
+
+  <!-- Big 404 -->
+  <div class="err-code">404</div>
+
+  <!-- Badge -->
+  <div class="status-badge">
+    <span class="status-dot"></span>
+    Page not found
+  </div>
+
+  <!-- Headline + sub -->
+  <h1 class="err-title">Oops. This page went<br/>off-workflow.</h1>
+  <p class="err-sub">The page you're looking for doesn't exist, was moved, or the URL might be slightly off. Let's get you back on track.</p>
+
+  <!-- Search -->
+  <div class="err-search">
+    <input type="text" placeholder="Search documentation, features..." id="searchInput"/>
+    <button class="search-btn" onclick="handleSearch()">Search</button>
+  </div>
+
+  <!-- Action buttons -->
+  <div class="err-actions">
+    <a href="index.html" class="btn btn-primary">Go Home <span class="arrow">→</span></a>
+    <a href="index.html#features" class="btn btn-ghost">Browse Features</a>
+    <a href="contact.html" class="btn btn-ghost">Contact Support</a>
+  </div>
+
+  <!-- Quick links -->
+  <div class="quick-links">
+    <span class="quick-link" style="color:var(--text3);font-size:.78rem;margin-right:.6rem">Popular pages:</span>
+    <a href="pricing.html" class="quick-link">Pricing</a>
+    <span class="quick-sep">·</span>
+    <a href="about.html" class="quick-link">About</a>
+    <span class="quick-sep">·</span>
+    <a href="#" class="quick-link">Documentation</a>
+    <span class="quick-sep">·</span>
+    <a href="#" class="quick-link">API Reference</a>
+    <span class="quick-sep">·</span>
+    <a href="#" class="quick-link">Status</a>
+  </div>
+
+</div>
+  <!-- Vendor -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <!-- Page Scripts -->
+  <script src="assets/js/404.js"></script>
+</body>
+</html>

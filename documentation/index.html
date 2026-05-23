@@ -1,0 +1,1027 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FlowSync AI — Documentation</title>
+  <style>
+    /* ── Reset & Base ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, sans-serif;
+      font-size: 15px;
+      line-height: 1.7;
+      color: #1e293b;
+      background: #f8fafc;
+    }
+    a { color: #0ea5e9; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    code, pre {
+      font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+    }
+
+    /* ── Layout ── */
+    .wrap { display: flex; min-height: 100vh; }
+
+    /* ── Sidebar ── */
+    .sidebar {
+      position: fixed; top: 0; left: 0;
+      width: 260px; height: 100vh;
+      background: #0f172a; color: #cbd5e1;
+      overflow-y: auto; padding: 32px 0;
+      z-index: 10;
+    }
+    .sidebar-logo {
+      padding: 0 24px 24px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      margin-bottom: 16px;
+    }
+    .sidebar-logo h1 {
+      font-size: 18px; font-weight: 700;
+      color: #f1f5f9;
+      letter-spacing: -0.3px;
+    }
+    .sidebar-logo p { font-size: 12px; color: #64748b; margin-top: 3px; }
+    .sidebar-badge {
+      display: inline-block;
+      background: #0ea5e9; color: #fff;
+      font-size: 10px; font-weight: 700;
+      padding: 2px 8px; border-radius: 20px;
+      margin-top: 6px; letter-spacing: 0.5px;
+    }
+    .nav-group { margin-bottom: 8px; }
+    .nav-group-label {
+      font-size: 10px; font-weight: 700;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      color: #475569;
+      padding: 8px 24px 4px;
+    }
+    .nav-group a {
+      display: block;
+      padding: 7px 24px;
+      color: #94a3b8;
+      font-size: 13.5px;
+      transition: background 0.15s, color 0.15s;
+      border-left: 3px solid transparent;
+    }
+    .nav-group a:hover { background: rgba(255,255,255,0.05); color: #e2e8f0; text-decoration: none; }
+    .nav-group a.active {
+      color: #0ea5e9;
+      border-left-color: #0ea5e9;
+      background: rgba(14,165,233,0.08);
+    }
+
+    /* ── Main Content ── */
+    .content {
+      margin-left: 260px;
+      flex: 1;
+      padding: 48px 64px 80px;
+      max-width: 900px;
+    }
+
+    /* ── Sections ── */
+    .doc-section { margin-bottom: 64px; }
+    h2.section-title {
+      font-size: 26px; font-weight: 700;
+      color: #0f172a;
+      padding-bottom: 12px;
+      border-bottom: 2px solid #e2e8f0;
+      margin-bottom: 24px;
+    }
+    h3.sub-title {
+      font-size: 18px; font-weight: 600;
+      color: #1e293b;
+      margin: 28px 0 10px;
+    }
+    p { margin-bottom: 14px; color: #334155; }
+
+    /* ── Hero Banner ── */
+    .doc-hero {
+      background: linear-gradient(135deg, #0f172a 0%, #0c2340 50%, #071428 100%);
+      border-radius: 14px;
+      padding: 40px 48px;
+      margin-bottom: 48px;
+      color: #fff;
+    }
+    .doc-hero h1 { font-size: 32px; font-weight: 800; margin-bottom: 8px; letter-spacing: -0.5px; }
+    .doc-hero p { color: #94a3b8; font-size: 16px; margin: 0; }
+    .doc-hero .meta { display: flex; gap: 24px; margin-top: 20px; flex-wrap: wrap; }
+    .doc-hero .meta-item { font-size: 13px; color: #64748b; }
+    .doc-hero .meta-item strong { color: #e2e8f0; display: block; font-size: 14px; }
+
+    /* ── Callout boxes ── */
+    .callout {
+      border-radius: 8px;
+      padding: 16px 20px;
+      margin: 20px 0;
+      font-size: 14px;
+    }
+    .callout.info { background: #eff6ff; border-left: 4px solid #3b82f6; color: #1e40af; }
+    .callout.tip  { background: #f0fdf4; border-left: 4px solid #22c55e; color: #166534; }
+    .callout.warn { background: #fffbeb; border-left: 4px solid #f59e0b; color: #92400e; }
+    .callout strong { display: block; margin-bottom: 4px; font-size: 13px; text-transform: uppercase; letter-spacing: 0.5px; }
+
+    /* ── Code blocks ── */
+    pre {
+      background: #0f172a;
+      color: #e2e8f0;
+      border-radius: 8px;
+      padding: 20px 24px;
+      overflow-x: auto;
+      font-size: 13px;
+      line-height: 1.65;
+      margin: 16px 0 20px;
+    }
+    code {
+      background: #f1f5f9;
+      color: #0f172a;
+      border-radius: 4px;
+      padding: 2px 6px;
+      font-size: 13px;
+    }
+    pre code { background: transparent; color: inherit; padding: 0; border-radius: 0; font-size: inherit; }
+    .token-comment { color: #64748b; }
+    .token-key     { color: #38bdf8; }
+    .token-val     { color: #a5f3fc; }
+    .token-str     { color: #86efac; }
+
+    /* ── Tables ── */
+    table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 14px; }
+    th { background: #f1f5f9; text-align: left; padding: 10px 14px; font-weight: 600; color: #475569; border-bottom: 2px solid #e2e8f0; }
+    td { padding: 9px 14px; border-bottom: 1px solid #f1f5f9; color: #334155; vertical-align: top; }
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: #f8fafc; }
+
+    /* ── File tree ── */
+    .file-tree {
+      background: #0f172a;
+      color: #94a3b8;
+      border-radius: 8px;
+      padding: 20px 24px;
+      font-family: monospace;
+      font-size: 13px;
+      line-height: 1.9;
+    }
+    .file-tree .dir  { color: #38bdf8; font-weight: 600; }
+    .file-tree .file { color: #e2e8f0; }
+    .file-tree .note { color: #475569; }
+
+    /* ── Steps ── */
+    .steps { counter-reset: step; list-style: none; padding: 0; }
+    .steps li {
+      counter-increment: step;
+      position: relative;
+      padding: 0 0 20px 52px;
+    }
+    .steps li::before {
+      content: counter(step);
+      position: absolute; left: 0; top: 0;
+      width: 32px; height: 32px;
+      background: #0ea5e9; color: #fff;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700; font-size: 14px;
+    }
+    .steps li:not(:last-child)::after {
+      content: '';
+      position: absolute; left: 15px; top: 36px;
+      width: 2px; height: calc(100% - 36px);
+      background: #e2e8f0;
+    }
+    .steps li h4 { font-weight: 600; color: #0f172a; margin-bottom: 4px; }
+
+    /* ── Grid cards ── */
+    .card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; margin: 20px 0; }
+    .card {
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 20px;
+    }
+    .card h4 { font-size: 14px; font-weight: 600; color: #0f172a; margin-bottom: 6px; }
+    .card p { font-size: 13px; color: #64748b; margin: 0; line-height: 1.5; }
+    .card .icon { font-size: 22px; margin-bottom: 10px; }
+
+    /* ── Footer ── */
+    .doc-footer {
+      border-top: 1px solid #e2e8f0;
+      padding-top: 24px;
+      text-align: center;
+      color: #64748b;
+      font-size: 13px;
+    }
+
+    /* ── Scrollbar ── */
+    .sidebar::-webkit-scrollbar { width: 4px; }
+    .sidebar::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 4px; }
+  </style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       SIDEBAR NAVIGATION
+  ═══════════════════════════════════════════════════════════════ -->
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <h1>FlowSync AI</h1>
+      <p>HTML Template Documentation</p>
+      <span class="sidebar-badge">v1.0.0</span>
+    </div>
+
+    <nav>
+      <div class="nav-group">
+        <div class="nav-group-label">Getting Started</div>
+        <a href="#intro"      class="active">Introduction</a>
+        <a href="#files">File Structure</a>
+        <a href="#quickstart">Quick Start</a>
+        <a href="#deploy">Deployment</a>
+      </div>
+      <div class="nav-group">
+        <div class="nav-group-label">Template Pages</div>
+        <a href="#pages-home">Homepage</a>
+        <a href="#pages-about">About</a>
+        <a href="#pages-features">Features</a>
+        <a href="#pages-pricing">Pricing</a>
+        <a href="#pages-contact">Contact</a>
+        <a href="#pages-404">404 Page</a>
+      </div>
+      <div class="nav-group">
+        <div class="nav-group-label">Customization</div>
+        <a href="#branding">Branding & Colors</a>
+        <a href="#fonts">Fonts</a>
+        <a href="#images">Images</a>
+        <a href="#sections">Editing Sections</a>
+        <a href="#dark-light">Dark / Light Mode</a>
+      </div>
+      <div class="nav-group">
+        <div class="nav-group-label">Technical</div>
+        <a href="#libraries">Libraries Used</a>
+        <a href="#js-features">JavaScript Features</a>
+        <a href="#css-structure">CSS Structure</a>
+        <a href="#responsive">Responsive Design</a>
+        <a href="#browsers">Browser Support</a>
+      </div>
+      <div class="nav-group">
+        <div class="nav-group-label">Support</div>
+        <a href="#faq-doc">FAQ</a>
+        <a href="#support">Support Policy</a>
+        <a href="#changelog-link">Changelog</a>
+        <a href="#credits">Credits</a>
+      </div>
+    </nav>
+  </aside>
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       MAIN CONTENT
+  ═══════════════════════════════════════════════════════════════ -->
+  <main class="content">
+
+    <!-- ── Hero ── -->
+    <div class="doc-hero">
+      <h1>FlowSync AI Documentation</h1>
+      <p>A complete guide to installing, customizing, and deploying your AI Workflow Automation Landing Page template.</p>
+      <div class="meta">
+        <div class="meta-item"><strong>Version</strong> 1.0.0</div>
+        <div class="meta-item"><strong>Author</strong> Digitora (rikud)</div>
+        <div class="meta-item"><strong>Created</strong> 2025</div>
+        <div class="meta-item"><strong>Type</strong> HTML Template</div>
+        <div class="meta-item"><strong>License</strong> ThemeForest</div>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════════════════════════════
+         INTRODUCTION
+    ══════════════════════════════════════════════════════════ -->
+    <section id="intro" class="doc-section">
+      <h2 class="section-title">Introduction</h2>
+
+      <p>
+        <strong>FlowSync AI</strong> is a premium, fully responsive HTML5 landing page template designed for
+        AI workflow automation SaaS products. It ships with 6 complete HTML pages, built entirely
+        with vanilla HTML, CSS, and JavaScript — <strong>no build tools, no npm, no frameworks required</strong>.
+        Just open <code>index.html</code> in a browser and it works.
+      </p>
+
+      <div class="callout tip">
+        <strong>Zero Dependencies</strong>
+        Every external library (Three.js, GSAP) is loaded via CDN. You do not need Node.js,
+        npm, or any terminal commands to use this template.
+      </div>
+
+      <h3 class="sub-title">What's Inside</h3>
+      <div class="card-grid">
+        <div class="card">
+          <div class="icon">📄</div>
+          <h4>6 HTML Pages</h4>
+          <p>Home, About, Features, Pricing, Contact, 404</p>
+        </div>
+        <div class="card">
+          <div class="icon">🎨</div>
+          <h4>Dark / Light Theme</h4>
+          <p>Instant CSS variable swap — no page reload</p>
+        </div>
+        <div class="card">
+          <div class="icon">🌐</div>
+          <h4>Three.js 3D Hero</h4>
+          <p>Animated icosahedron with orbital rings + mouse parallax</p>
+        </div>
+        <div class="card">
+          <div class="icon">⚡</div>
+          <h4>GSAP Animations</h4>
+          <p>ScrollTrigger reveals, count-up stats, smooth transitions</p>
+        </div>
+        <div class="card">
+          <div class="icon">📊</div>
+          <h4>Canvas 2D Diagrams</h4>
+          <p>Live workflow diagram + animated SaaS dashboard mockup</p>
+        </div>
+        <div class="card">
+          <div class="icon">📱</div>
+          <h4>Fully Responsive</h4>
+          <p>Optimized for mobile, tablet, and desktop</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════════════════
+         FILE STRUCTURE
+    ══════════════════════════════════════════════════════════ -->
+    <section id="files" class="doc-section">
+      <h2 class="section-title">File Structure</h2>
+      <p>All template files are inside the <code>FlowSync-AI/</code> folder. Here is the complete file tree:</p>
+
+      <div class="file-tree">
+<span class="dir">FlowSync-AI/</span>
+├── <span class="file">index.html</span>         <span class="note">← Homepage (main landing page)</span>
+├── <span class="file">about.html</span>         <span class="note">← Company / About page</span>
+├── <span class="file">features.html</span>      <span class="note">← Feature deep-dive page</span>
+├── <span class="file">pricing.html</span>       <span class="note">← Pricing tiers page</span>
+├── <span class="file">contact.html</span>       <span class="note">← Contact / support page</span>
+├── <span class="file">404.html</span>           <span class="note">← Custom 404 error page</span>
+├── <span class="file">_redirects</span>         <span class="note">← Netlify clean-URL rules</span>
+├── <span class="file">README.txt</span>         <span class="note">← Plain-text quick reference</span>
+│
+├── <span class="dir">assets/</span>
+│   ├── <span class="dir">css/</span>
+│   │   ├── <span class="file">home.css</span>   <span class="note">← Homepage styles (2 719 lines, fully commented)</span>
+│   │   ├── <span class="file">about.css</span>  <span class="note">← About page styles</span>
+│   │   ├── <span class="file">features.css</span>
+│   │   ├── <span class="file">pricing.css</span>
+│   │   ├── <span class="file">contact.css</span>
+│   │   └── <span class="file">404.css</span>
+│   │
+│   ├── <span class="dir">js/</span>
+│   │   ├── <span class="file">home.js</span>    <span class="note">← Homepage JS (GSAP, Three.js, Canvas 2D)</span>
+│   │   ├── <span class="file">about.js</span>
+│   │   ├── <span class="file">features.js</span>
+│   │   ├── <span class="file">pricing.js</span>
+│   │   ├── <span class="file">contact.js</span>
+│   │   └── <span class="file">404.js</span>
+│   │
+│   ├── <span class="dir">images/</span>        <span class="note">← Place your images here</span>
+│   ├── <span class="dir">fonts/</span>         <span class="note">← Local fonts (optional)</span>
+│   └── <span class="dir">vendor/</span>        <span class="note">← Reserved for local vendor files</span>
+│
+└── <span class="dir">documentation/</span>
+    ├── <span class="file">index.html</span>     <span class="note">← This file — open in browser</span>
+    └── <span class="file">changelog.txt</span>  <span class="note">← Version history</span>
+      </div>
+
+      <div class="callout info">
+        <strong>Note on _redirects</strong>
+        The <code>_redirects</code> file enables clean URLs on Netlify (e.g. <code>/pricing</code> instead
+        of <code>/pricing.html</code>). Delete it if you are deploying to a non-Netlify host — it will
+        have no effect on other hosts but keeping it causes no harm.
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════════════════
+         QUICK START
+    ══════════════════════════════════════════════════════════ -->
+    <section id="quickstart" class="doc-section">
+      <h2 class="section-title">Quick Start</h2>
+
+      <ol class="steps">
+        <li>
+          <h4>Extract the download ZIP</h4>
+          <p>Unzip the downloaded file. You will find the <code>FlowSync-AI/</code> folder inside.</p>
+        </li>
+        <li>
+          <h4>Open in your browser</h4>
+          <p>Double-click <code>index.html</code> — it opens directly in your browser with no setup.
+          Three.js and GSAP load from CDN automatically (internet connection required for first load).</p>
+        </li>
+        <li>
+          <h4>Replace the brand name</h4>
+          <p>Open your code editor, do a global find-and-replace across all HTML files:</p>
+          <pre><code><span class="token-comment">/* Find */</span>    <span class="token-key">Digitora</span>
+<span class="token-comment">/* Replace */</span> <span class="token-val">YourBrandName</span>
+
+<span class="token-comment">/* Find */</span>    <span class="token-key">FlowSync AI</span>
+<span class="token-comment">/* Replace */</span> <span class="token-val">Your Product Name</span></code></pre>
+        </li>
+        <li>
+          <h4>Add your images</h4>
+          <p>Place your images inside <code>assets/images/</code> and update the <code>src</code> attributes
+          in the HTML to point to them. See the <a href="#images">Images section</a> below.</p>
+        </li>
+        <li>
+          <h4>Update your copy</h4>
+          <p>Edit headlines, body text, pricing amounts, FAQ questions, and team member names directly in the HTML files using any text editor.</p>
+        </li>
+        <li>
+          <h4>Deploy</h4>
+          <p>Upload all files to your hosting provider (Netlify, cPanel, GitHub Pages, etc.)
+          See the <a href="#deploy">Deployment section</a> for details.</p>
+        </li>
+      </ol>
+    </section>
+
+    <!-- ══════════════════════════════════════════════════════════
+         DEPLOYMENT
+    ══════════════════════════════════════════════════════════ -->
+    <section id="deploy" class="doc-section">
+      <h2 class="section-title">Deployment</h2>
+
+      <h3 class="sub-title">Netlify (Recommended — Free)</h3>
+      <ol class="steps">
+        <li><h4>Sign up</h4><p>Create a free account at <a href="https://netlify.com" target="_blank">netlify.com</a></p></li>
+        <li><h4>Drag &amp; Drop</h4><p>On the Netlify dashboard, drag the <code>FlowSync-AI/</code> folder onto the upload area. It deploys in seconds.</p></li>
+        <li><h4>Custom domain</h4><p>In Site Settings → Domain Management, add your custom domain. Free SSL included.</p></li>
+      </ol>
+      <div class="callout tip">
+        <strong>Clean URLs on Netlify</strong>
+        The included <code>_redirects</code> file makes clean URLs work automatically on Netlify
+        (e.g. <code>yoursite.com/pricing</code> instead of <code>yoursite.com/pricing.html</code>).
+      </div>
+
+      <h3 class="sub-title">cPanel / FTP Hosting</h3>
+      <p>Upload all files from <code>FlowSync-AI/</code> to the <code>public_html/</code> directory of
+      your server, maintaining the exact same folder structure. No server-side setup is required —
+      the template is 100% static HTML/CSS/JS.</p>
+
+      <h3 class="sub-title">GitHub Pages</h3>
+      <ol class="steps">
+        <li><h4>Create a repository</h4><p>Push all files from <code>FlowSync-AI/</code> to a GitHub repository.</p></li>
+        <li><h4>Enable Pages</h4><p>Go to Settings → Pages → Source → Deploy from branch → main → / (root). Save.</p></li>
+        <li><h4>Visit your site</h4><p>GitHub will provide a URL like <code>yourusername.github.io/repo-name</code></p></li>
+      </ol>
+
+      <h3 class="sub-title">Vercel</h3>
+      <p>Import your GitHub repository into Vercel. No build command or output directory needed —
+      Vercel will detect it as a static site and deploy automatically.</p>
+    </section>
+
+    <!-- ══════════════════════════════════════════════════════════
+         PAGES — HOMEPAGE
+    ══════════════════════════════════════════════════════════ -->
+    <section id="pages-home" class="doc-section">
+      <h2 class="section-title">Homepage (index.html)</h2>
+      <p>The homepage is the main landing page and contains all primary sections.</p>
+
+      <table>
+        <thead><tr><th>#</th><th>Section</th><th>Key Feature</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>Navigation</td><td>Fixed top nav, dark/light toggle, mobile hamburger</td></tr>
+          <tr><td>2</td><td>Hero</td><td>Three.js 3D icosahedron + headline + dual CTA buttons</td></tr>
+          <tr><td>3</td><td>Logo Strip</td><td>Infinite CSS marquee of trusted brand names</td></tr>
+          <tr><td>4</td><td>Features</td><td>6-card bento grid with 3D CSS tilt on hover</td></tr>
+          <tr><td>5</td><td>How It Works</td><td>4-step process with numbered circles + connector line</td></tr>
+          <tr><td>6</td><td>Showcase</td><td>Live Canvas 2D workflow diagram with animated packets</td></tr>
+          <tr><td>7</td><td>Stats</td><td>4 GSAP count-up number cards</td></tr>
+          <tr><td>8</td><td>Pricing</td><td>3-tier cards (Starter / Pro / Enterprise)</td></tr>
+          <tr><td>9</td><td>Testimonials</td><td>Auto-sliding carousel, touch support, dot indicators</td></tr>
+          <tr><td>10</td><td>FAQ</td><td>Accordion with smooth CSS max-height transition</td></tr>
+          <tr><td>11</td><td>CTA</td><td>Full-width call-to-action with Three.js particle background</td></tr>
+          <tr><td>12</td><td>Footer</td><td>4-column footer with newsletter input + social links</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- ══════════════════════════════════════════════════════════
+         PAGES — OTHER
+    ══════════════════════════════════════════════════════════ -->
+    <section id="pages-about" class="doc-section">
+      <h2 class="section-title">About Page (about.html)</h2>
+      <table>
+        <thead><tr><th>Section</th><th>Description</th></tr></thead>
+        <tbody>
+          <tr><td>Mission Hero</td><td>Large headline with animated gradient background</td></tr>
+          <tr><td>Company Story</td><td>Origin story with vertical timeline</td></tr>
+          <tr><td>Core Values</td><td>6 value cards in bento-style grid</td></tr>
+          <tr><td>Team</td><td>8 team member cards with name, role, and avatar placeholder</td></tr>
+          <tr><td>Stats</td><td>Company numbers — employees, countries, customers, uptime</td></tr>
+          <tr><td>CTA</td><td>Join the team / Get started</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="pages-features" class="doc-section">
+      <h2 class="section-title">Features Page (features.html)</h2>
+      <table>
+        <thead><tr><th>Section</th><th>Description</th></tr></thead>
+        <tbody>
+          <tr><td>Features Hero</td><td>Page header with eyebrow + headline</td></tr>
+          <tr><td>Feature Rows</td><td>Alternating text + visual rows for each key feature</td></tr>
+          <tr><td>Integration Grid</td><td>Logo grid of supported app integrations</td></tr>
+          <tr><td>Feature Comparison</td><td>Side-by-side feature list vs. competitors</td></tr>
+          <tr><td>CTA</td><td>Get started call-to-action</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="pages-pricing" class="doc-section">
+      <h2 class="section-title">Pricing Page (pricing.html)</h2>
+      <table>
+        <thead><tr><th>Section</th><th>Description</th></tr></thead>
+        <tbody>
+          <tr><td>Pricing Hero</td><td>Headline + monthly/annual billing toggle</td></tr>
+          <tr><td>Pricing Cards</td><td>3 tiers: Starter, Pro (popular badge), Enterprise</td></tr>
+          <tr><td>Feature Comparison</td><td>Full table comparing all features across tiers</td></tr>
+          <tr><td>FAQ</td><td>Billing-specific FAQ accordion</td></tr>
+          <tr><td>CTA</td><td>Start free trial</td></tr>
+        </tbody>
+      </table>
+
+      <h3 class="sub-title">Changing Pricing Amounts</h3>
+      <p>Find the <code>.price-amount</code> spans in <code>pricing.html</code> and update the numbers directly:</p>
+      <pre><code><span class="token-comment">&lt;!-- Change from --&gt;</span>
+&lt;span class="price-amount"&gt;<span class="token-val">$29</span>&lt;/span&gt;
+
+<span class="token-comment">&lt;!-- Change to --&gt;</span>
+&lt;span class="price-amount"&gt;<span class="token-val">$49</span>&lt;/span&gt;</code></pre>
+    </section>
+
+    <section id="pages-contact" class="doc-section">
+      <h2 class="section-title">Contact Page (contact.html)</h2>
+      <p>The contact page includes a form with client-side validation. The form does <strong>not</strong> submit anywhere
+      by default — you will need to connect it to a backend service or form handler (e.g. Formspree,
+      Netlify Forms, EmailJS). See the form action customization note below.</p>
+
+      <h3 class="sub-title">Connecting to Netlify Forms</h3>
+      <p>Add <code>data-netlify="true"</code> to the form tag — Netlify will automatically handle submissions:</p>
+      <pre><code>&lt;form <span class="token-key">data-netlify="true"</span> name="contact"&gt;</code></pre>
+
+      <h3 class="sub-title">Connecting to Formspree</h3>
+      <p>Replace the form action with your Formspree endpoint:</p>
+      <pre><code>&lt;form <span class="token-key">action="https://formspree.io/f/YOUR_FORM_ID"</span> method="POST"&gt;</code></pre>
+    </section>
+
+    <section id="pages-404" class="doc-section">
+      <h2 class="section-title">404 Page (404.html)</h2>
+      <p>A friendly custom error page with an animated Three.js particle background, a "Page not found"
+      message, and a button linking back to the homepage. This page is referenced by the
+      <code>_redirects</code> file on Netlify. For other hosts, configure your server or hosting
+      control panel to serve <code>404.html</code> for missing pages.</p>
+    </section>
+
+    <!-- ══════════════════════════════════════════════════════════
+         CUSTOMIZATION — BRANDING
+    ══════════════════════════════════════════════════════════ -->
+    <section id="branding" class="doc-section">
+      <h2 class="section-title">Branding &amp; Colors</h2>
+
+      <h3 class="sub-title">Brand Name</h3>
+      <p>Use your code editor's global find-and-replace to update all files at once:</p>
+      <table>
+        <thead><tr><th>Find</th><th>Replace With</th><th>Where</th></tr></thead>
+        <tbody>
+          <tr><td><code>Digitora</code></td><td>Your company name</td><td>All <code>.html</code> files</td></tr>
+          <tr><td><code>FlowSync AI</code></td><td>Your product name</td><td>All <code>.html</code> files</td></tr>
+          <tr><td><code>rikud</code></td><td>Your author ID (optional)</td><td>Meta tags in HTML</td></tr>
+        </tbody>
+      </table>
+
+      <h3 class="sub-title">Accent Color</h3>
+      <p>All colors are defined as CSS custom properties at the top of <code>home.css</code>.
+      To change the primary accent color, update <strong>two variables</strong> — one for dark mode (in <code>:root</code>)
+      and one for light mode (in <code>[data-theme="light"]</code>):</p>
+      <pre><code><span class="token-comment">/* home.css — line ~55 */</span>
+
+:root {
+  <span class="token-comment">/* Dark theme */</span>
+  --accent: <span class="token-val">#0EA5E9</span>;   <span class="token-comment">/* ← Change this for dark mode */</span>
+  --indigo: <span class="token-val">#6366F1</span>;
+}
+
+[data-theme="light"] {
+  <span class="token-comment">/* Light theme */</span>
+  --accent: <span class="token-val">#0284C7</span>;   <span class="token-comment">/* ← Change this for light mode */</span>
+  --indigo: <span class="token-val">#4F46E5</span>;
+}</code></pre>
+
+      <div class="callout tip">
+        <strong>Pro Tip</strong>
+        All 6 CSS files share the same <code>:root</code> token block at the top. Make sure to update
+        all 6 files to keep the color consistent across every page.
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════════════════
+         FONTS
+    ══════════════════════════════════════════════════════════ -->
+    <section id="fonts" class="doc-section">
+      <h2 class="section-title">Fonts</h2>
+
+      <table>
+        <thead><tr><th>Role</th><th>Font Family</th><th>Weights</th></tr></thead>
+        <tbody>
+          <tr><td>Headings / Display</td><td>Bricolage Grotesque</td><td>700 Bold, 800 ExtraBold</td></tr>
+          <tr><td>Body / UI</td><td>Plus Jakarta Sans</td><td>400, 500, 600, 700</td></tr>
+        </tbody>
+      </table>
+
+      <h3 class="sub-title">Changing Fonts</h3>
+      <p>At the top of each CSS file there is a Google Fonts <code>@import</code> line. Replace it with the
+      import URL from <a href="https://fonts.google.com" target="_blank">fonts.google.com</a>, then update the
+      CSS variables below it:</p>
+      <pre><code><span class="token-comment">/* Step 1: Replace the @import URL */</span>
+@import url('https://fonts.googleapis.com/css2?family=<span class="token-val">YourFont</span>:wght@400;700&display=swap');
+
+<span class="token-comment">/* Step 2: Update the font-family variables */</span>
+:root {
+  --font-display: '<span class="token-val">YourFont</span>', sans-serif;
+  --font-body:    '<span class="token-val">YourFont</span>', sans-serif;
+}</code></pre>
+
+      <h3 class="sub-title">Using Self-Hosted Fonts</h3>
+      <p>Download font files from Google Fonts, place them in <code>assets/fonts/</code>, and replace
+      the <code>@import</code> with an <code>@font-face</code> declaration. This removes the Google
+      Fonts dependency entirely and improves load performance.</p>
+    </section>
+
+    <!-- ══════════════════════════════════════════════════════════
+         IMAGES
+    ══════════════════════════════════════════════════════════ -->
+    <section id="images" class="doc-section">
+      <h2 class="section-title">Images</h2>
+
+      <div class="callout warn">
+        <strong>Images Not Included</strong>
+        This template ships without stock photos. Placeholder images use CSS gradients and
+        Canvas drawings. Add your own images in <code>assets/images/</code>.
+      </div>
+
+      <h3 class="sub-title">Adding Images</h3>
+      <ol class="steps">
+        <li><h4>Place your images</h4><p>Copy your image files into <code>assets/images/</code>. Supported formats: JPG, PNG, WebP, SVG.</p></li>
+        <li><h4>Reference in HTML</h4><p>Update the <code>src</code> attribute of any <code>&lt;img&gt;</code> tag:<br>
+          <code>&lt;img src="assets/images/your-image.webp" alt="Description of image" /&gt;</code></p></li>
+        <li><h4>Always include alt text</h4><p>Fill in the <code>alt</code> attribute for accessibility and SEO.</p></li>
+      </ol>
+
+      <h3 class="sub-title">Recommended Image Sources</h3>
+      <table>
+        <thead><tr><th>Site</th><th>License</th><th>URL</th></tr></thead>
+        <tbody>
+          <tr><td>Unsplash</td><td>Free, no attribution</td><td><a href="https://unsplash.com" target="_blank">unsplash.com</a></td></tr>
+          <tr><td>Pexels</td><td>Free, no attribution</td><td><a href="https://pexels.com" target="_blank">pexels.com</a></td></tr>
+          <tr><td>unDraw</td><td>Free SVG illustrations</td><td><a href="https://undraw.co" target="_blank">undraw.co</a></td></tr>
+          <tr><td>Storyset</td><td>Free illustrations</td><td><a href="https://storyset.com" target="_blank">storyset.com</a></td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- ══════════════════════════════════════════════════════════
+         SECTIONS
+    ══════════════════════════════════════════════════════════ -->
+    <section id="sections" class="doc-section">
+      <h2 class="section-title">Editing Sections</h2>
+
+      <h3 class="sub-title">Editing Navigation Links</h3>
+      <p>The nav is inside a <code>&lt;nav id="nav"&gt;</code> block at the top of each HTML file.
+      Each page has its own nav. Locate the <code>&lt;a&gt;</code> links and update the text and <code>href</code> values:</p>
+      <pre><code>&lt;nav id="nav"&gt;
+  &lt;ul class="nav-links"&gt;
+    &lt;li&gt;&lt;a href="features.html"&gt;<span class="token-val">Features</span>&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href="pricing.html"&gt;<span class="token-val">Pricing</span>&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href="about.html"&gt;<span class="token-val">About</span>&lt;/a&gt;&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/nav&gt;</code></pre>
+
+      <h3 class="sub-title">Editing Testimonials</h3>
+      <p>Find the <code>.testi-card</code> divs in <code>index.html</code>. Each card has a quote, author name, and role:</p>
+      <pre><code>&lt;div class="testi-card"&gt;
+  &lt;p class="testi-quote"&gt;"<span class="token-val">Your testimonial text here</span>"&lt;/p&gt;
+  &lt;div class="testi-author"&gt;
+    &lt;strong&gt;<span class="token-val">First Last</span>&lt;/strong&gt;
+    &lt;span&gt;<span class="token-val">Role, Company</span>&lt;/span&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+
+      <h3 class="sub-title">Editing FAQ Items</h3>
+      <p>Find the <code>.faq-item</code> divs in <code>index.html</code>. Add or remove <code>.faq-item</code> blocks as needed:</p>
+      <pre><code>&lt;div class="faq-item"&gt;
+  &lt;button class="faq-q"&gt;<span class="token-val">Your question here?</span>&lt;/button&gt;
+  &lt;div class="faq-a"&gt;
+    &lt;p&gt;<span class="token-val">Your answer here.</span>&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+
+      <h3 class="sub-title">Hiding a Section</h3>
+      <p>To hide an entire section without deleting it, add <code>style="display:none"</code> to the
+      <code>&lt;section&gt;</code> tag. This is reversible and keeps your code clean.</p>
+
+      <h3 class="sub-title">Adding Google Analytics</h3>
+      <p>Paste your GA4 script before the closing <code>&lt;/body&gt;</code> tag in each HTML file:</p>
+      <pre><code><span class="token-comment">&lt;!-- Google Analytics — paste before &lt;/body&gt; --&gt;</span>
+&lt;script async src="https://www.googletagmanager.com/gtag/js?id=<span class="token-val">G-XXXXXXXXXX</span>"&gt;&lt;/script&gt;
+&lt;script&gt;
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', '<span class="token-val">G-XXXXXXXXXX</span>');
+&lt;/script&gt;</code></pre>
+    </section>
+
+    <!-- ══════════════════════════════════════════════════════════
+         DARK / LIGHT MODE
+    ══════════════════════════════════════════════════════════ -->
+    <section id="dark-light" class="doc-section">
+      <h2 class="section-title">Dark / Light Mode</h2>
+
+      <p>The template ships in <strong>dark mode by default</strong>. Theme is controlled by the
+      <code>data-theme</code> attribute on the <code>&lt;html&gt;</code> element:</p>
+      <pre><code><span class="token-comment">&lt;!-- Dark mode (default) --&gt;</span>
+&lt;html lang="en" <span class="token-key">data-theme="dark"</span>&gt;
+
+<span class="token-comment">&lt;!-- To default to light mode instead, change to: --&gt;</span>
+&lt;html lang="en" <span class="token-key">data-theme="light"</span>&gt;</code></pre>
+
+      <p>The toggle button in the nav automatically switches between <code>dark</code> and <code>light</code>,
+      updating all CSS variables and Three.js canvas backgrounds instantly.</p>
+
+      <h3 class="sub-title">How It Works (Technical)</h3>
+      <p>All colors are CSS custom properties defined in <code>:root</code> (dark) and
+      <code>[data-theme="light"]</code> (light) blocks. When the <code>data-theme</code> attribute
+      changes, the browser instantly re-evaluates all CSS variables — no JavaScript color manipulation
+      needed. Three.js canvas backgrounds are updated separately via an exposed
+      <code>window._updateHero3dTheme()</code> function.</p>
+    </section>
+
+    <!-- ══════════════════════════════════════════════════════════
+         LIBRARIES
+    ══════════════════════════════════════════════════════════ -->
+    <section id="libraries" class="doc-section">
+      <h2 class="section-title">Libraries Used</h2>
+
+      <table>
+        <thead><tr><th>Library</th><th>Version</th><th>License</th><th>Purpose</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><a href="https://threejs.org" target="_blank">Three.js</a></td>
+            <td>r128</td>
+            <td>MIT</td>
+            <td>3D hero icosahedron, orbital rings, hero &amp; CTA particle fields</td>
+          </tr>
+          <tr>
+            <td><a href="https://greensock.com/gsap/" target="_blank">GSAP</a></td>
+            <td>3.12.2</td>
+            <td>Standard*</td>
+            <td>ScrollTrigger reveals, stat count-up, smooth transitions</td>
+          </tr>
+          <tr>
+            <td><a href="https://greensock.com/scrolltrigger/" target="_blank">ScrollTrigger</a></td>
+            <td>3.12.2</td>
+            <td>Standard*</td>
+            <td>GSAP plugin for scroll-based animations</td>
+          </tr>
+          <tr>
+            <td><a href="https://fonts.google.com" target="_blank">Google Fonts</a></td>
+            <td>—</td>
+            <td>OFL/SIL</td>
+            <td>Bricolage Grotesque + Plus Jakarta Sans typefaces</td>
+          </tr>
+        </tbody>
+      </table>
+      <p style="font-size:13px;color:#64748b;">* GSAP Standard License is free for most uses including commercial websites.
+      See <a href="https://greensock.com/licensing/" target="_blank">greensock.com/licensing</a> for details.</p>
+
+      <p>All libraries are loaded via <strong>cdnjs.cloudflare.com</strong> — no npm or local copies needed.
+      The CDN links are in the <code>&lt;head&gt;</code> of each HTML file that requires them.</p>
+    </section>
+
+    <!-- ══════════════════════════════════════════════════════════
+         JS FEATURES
+    ══════════════════════════════════════════════════════════ -->
+    <section id="js-features" class="doc-section">
+      <h2 class="section-title">JavaScript Features</h2>
+
+      <table>
+        <thead><tr><th>Feature</th><th>File</th><th>Description</th></tr></thead>
+        <tbody>
+          <tr><td>Dark/Light Toggle</td><td>home.js</td><td>Flips <code>data-theme</code> attribute + updates Three.js colors</td></tr>
+          <tr><td>Hamburger Menu</td><td>home.js</td><td>Toggles <code>.open</code> on nav and menu panel</td></tr>
+          <tr><td>Nav Scroll Shadow</td><td>home.js</td><td>Adds <code>.scrolled</code> class to nav past 40px scroll</td></tr>
+          <tr><td>Scroll Reveal</td><td>home.js</td><td>IntersectionObserver + GSAP fade+slide-up for <code>.reveal</code> elements</td></tr>
+          <tr><td>FAQ Accordion</td><td>home.js</td><td>Click-to-toggle with auto-close of other items</td></tr>
+          <tr><td>Feature Card Tilt</td><td>home.js</td><td>3D CSS perspective tilt on mousemove (TILT = 8°)</td></tr>
+          <tr><td>Stat Count-Up</td><td>home.js</td><td>GSAP number animation from 0 to target on scroll</td></tr>
+          <tr><td>Testimonial Carousel</td><td>home.js</td><td>Auto-slide 4.8s, dots, arrows, touch/swipe, pause-on-hover</td></tr>
+          <tr><td>Three.js Hero BG</td><td>home.js</td><td>140 floating cyan particles on full-height canvas</td></tr>
+          <tr><td>Three.js Hero 3D</td><td>home.js</td><td>Icosahedron + 5 orbital rings + 6 orbiting icon nodes + mouse parallax</td></tr>
+          <tr><td>Canvas 2D Workflow</td><td>home.js</td><td>Animated workflow diagram with data packets, 10 edges, 8 nodes</td></tr>
+          <tr><td>Canvas 2D Dashboard</td><td>home.js</td><td>SaaS dashboard mockup with animated area chart draw-in</td></tr>
+          <tr><td>Three.js CTA</td><td>home.js</td><td>100 floating particles behind CTA section</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- ══════════════════════════════════════════════════════════
+         CSS STRUCTURE
+    ══════════════════════════════════════════════════════════ -->
+    <section id="css-structure" class="doc-section">
+      <h2 class="section-title">CSS Structure</h2>
+
+      <p><code>home.css</code> is the main stylesheet (2,719 lines). It follows a numbered table-of-contents
+      structure, allowing you to jump to any section instantly with your editor's find function
+      (search for the section number, e.g. <code>6. Navigation</code>):</p>
+
+      <table>
+        <thead><tr><th>#</th><th>Section</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>Design Tokens — CSS variables for colors, radii, shadows</td></tr>
+          <tr><td>2</td><td>Reset + Base — Box-sizing, scrollbar, selection styles</td></tr>
+          <tr><td>3</td><td>Typography — Font classes, size scale, gradient text</td></tr>
+          <tr><td>4</td><td>Layout — Container, section padding, grid helpers</td></tr>
+          <tr><td>5</td><td>Components — Badge, Buttons, Section eyebrow, Divider</td></tr>
+          <tr><td>6</td><td>Navigation — Fixed nav, logo, links, theme toggle, hamburger</td></tr>
+          <tr><td>7</td><td>Mobile Menu — Fullscreen dropdown nav for mobile</td></tr>
+          <tr><td>8</td><td>Hero — Full-height hero with grid bg + glow blobs</td></tr>
+          <tr><td>9</td><td>Logos Strip — Marquee scroll with edge fades</td></tr>
+          <tr><td>10</td><td>Features — Bento grid layout with large first card</td></tr>
+          <tr><td>11</td><td>How It Works — Numbered process with connector line</td></tr>
+          <tr><td>12</td><td>Showcase — Canvas 2D workflow diagram container</td></tr>
+          <tr><td>13</td><td>Stats — 4-column stat counter grid</td></tr>
+          <tr><td>14</td><td>Pricing — 3-tier pricing cards with popular badge</td></tr>
+          <tr><td>15</td><td>Testimonials — Flex carousel with nav arrows + dot indicators</td></tr>
+          <tr><td>16</td><td>FAQ — Accordion with smooth max-height transition</td></tr>
+          <tr><td>17</td><td>CTA — Full-width section with canvas bg + glow</td></tr>
+          <tr><td>18</td><td>Footer — 4-column footer + newsletter + social icons</td></tr>
+          <tr><td>19</td><td>Reveal Animations — IntersectionObserver fade-in utility</td></tr>
+          <tr><td>20</td><td>Noise Texture — Subtle SVG grain overlay on body</td></tr>
+          <tr><td>21–23</td><td>Responsive Breakpoints — 1024px, 768px, 480px</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- ══════════════════════════════════════════════════════════
+         RESPONSIVE
+    ══════════════════════════════════════════════════════════ -->
+    <section id="responsive" class="doc-section">
+      <h2 class="section-title">Responsive Design</h2>
+
+      <table>
+        <thead><tr><th>Breakpoint</th><th>Target</th><th>Key Changes</th></tr></thead>
+        <tbody>
+          <tr><td><code>≤1440px</code></td><td>Large desktop</td><td>Container max-width clamp, hero scales down</td></tr>
+          <tr><td><code>≤1024px</code></td><td>Tablet / small laptop</td><td>Hero switches to single column, bento grid 2-column</td></tr>
+          <tr><td><code>≤768px</code></td><td>Tablet portrait / large mobile</td><td>Nav links hidden → hamburger shown, testimonials 1-up</td></tr>
+          <tr><td><code>≤480px</code></td><td>Small mobile</td><td>Font scales down, stat grid 2-column, pricing cards stack</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- ══════════════════════════════════════════════════════════
+         BROWSER SUPPORT
+    ══════════════════════════════════════════════════════════ -->
+    <section id="browsers" class="doc-section">
+      <h2 class="section-title">Browser Support</h2>
+
+      <table>
+        <thead><tr><th>Browser</th><th>Version</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td>Chrome</td><td>90+</td><td>✅ Fully supported</td></tr>
+          <tr><td>Firefox</td><td>88+</td><td>✅ Fully supported</td></tr>
+          <tr><td>Safari</td><td>14+</td><td>✅ Fully supported</td></tr>
+          <tr><td>Edge</td><td>90+</td><td>✅ Fully supported</td></tr>
+          <tr><td>Internet Explorer</td><td>Any</td><td>❌ Not supported (uses CSS variables)</td></tr>
+        </tbody>
+      </table>
+
+      <p>Required browser features: CSS Custom Properties, CSS Grid, Flexbox,
+      IntersectionObserver, WebGL (for Three.js), Canvas 2D API.</p>
+    </section>
+
+    <!-- ══════════════════════════════════════════════════════════
+         FAQ
+    ══════════════════════════════════════════════════════════ -->
+    <section id="faq-doc" class="doc-section">
+      <h2 class="section-title">Frequently Asked Questions</h2>
+
+      <h3 class="sub-title">Do I need to know how to code to use this template?</h3>
+      <p>Basic HTML knowledge is helpful. You can swap out text, colors, and images without any coding.
+      For layout changes, basic CSS knowledge is useful.</p>
+
+      <h3 class="sub-title">Can I use this for a client project?</h3>
+      <p>Yes. A ThemeForest <strong>Regular License</strong> allows use in one end-product for one client.
+      An <strong>Extended License</strong> is required if end-users pay to access the product.
+      See the ThemeForest license terms for full details.</p>
+
+      <h3 class="sub-title">Does the contact form work out of the box?</h3>
+      <p>The form includes client-side validation. For actual email delivery, you need to connect it to
+      a form backend (Formspree, Netlify Forms, EmailJS). See the <a href="#pages-contact">Contact Page section</a>.</p>
+
+      <h3 class="sub-title">Can I remove the Three.js 3D hero?</h3>
+      <p>Yes. Delete the <code>#hero-3d</code> canvas element in the HTML and comment out the
+      Three.js Hero 3D block in <code>home.js</code> (Section 12 in the JS table of contents).
+      The page will still work perfectly with just the text content.</p>
+
+      <h3 class="sub-title">How do I add a new page?</h3>
+      <p>Copy one of the existing HTML files (e.g. <code>about.html</code>), rename it, and update
+      the content. Make sure to link the correct CSS file in the <code>&lt;head&gt;</code> and the
+      correct JS file before <code>&lt;/body&gt;</code>. Add a link to the new page in each
+      page's navigation.</p>
+
+      <h3 class="sub-title">Can I use the template offline?</h3>
+      <p>The template loads Three.js and GSAP from CDN, so an internet connection is required for
+      first use. To use fully offline, download the library files from cdnjs, place them in
+      <code>assets/vendor/</code>, and update the script tags to point to the local copies.</p>
+    </section>
+
+    <!-- ══════════════════════════════════════════════════════════
+         SUPPORT
+    ══════════════════════════════════════════════════════════ -->
+    <section id="support" class="doc-section">
+      <h2 class="section-title">Support Policy</h2>
+      <p>Support is provided via the <strong>Comments section</strong> of the ThemeForest item page.
+      Response time: <strong>within 48 hours</strong>, Monday–Friday (Dhaka time, GMT+6).</p>
+
+      <h3 class="sub-title">Supported</h3>
+      <ul style="padding-left:20px;line-height:2;color:#334155;">
+        <li>Questions about features and usage of the template as documented here</li>
+        <li>Bug reports for issues in the template's original, unmodified code</li>
+        <li>Help understanding how a specific component works</li>
+      </ul>
+
+      <h3 class="sub-title">Not Included in Support</h3>
+      <ul style="padding-left:20px;line-height:2;color:#334155;">
+        <li>Customization requests beyond the template's original design</li>
+        <li>Issues caused by modifications to the template code</li>
+        <li>Third-party plugin conflicts</li>
+        <li>Installation of the template on a specific server/host</li>
+      </ul>
+    </section>
+
+    <!-- ══════════════════════════════════════════════════════════
+         CHANGELOG LINK
+    ══════════════════════════════════════════════════════════ -->
+    <section id="changelog-link" class="doc-section">
+      <h2 class="section-title">Changelog</h2>
+      <p>See <a href="changelog.txt">changelog.txt</a> for the full version history.</p>
+      <table>
+        <thead><tr><th>Version</th><th>Date</th><th>Summary</th></tr></thead>
+        <tbody>
+          <tr><td>1.0.0</td><td>2025-07-01</td><td>Initial release — 6 pages, Three.js hero, Canvas 2D diagrams, GSAP animations</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- ══════════════════════════════════════════════════════════
+         CREDITS
+    ══════════════════════════════════════════════════════════ -->
+    <section id="credits" class="doc-section">
+      <h2 class="section-title">Credits</h2>
+      <table>
+        <thead><tr><th>Resource</th><th>License</th><th>URL</th></tr></thead>
+        <tbody>
+          <tr><td>Three.js r128</td><td>MIT</td><td><a href="https://threejs.org" target="_blank">threejs.org</a></td></tr>
+          <tr><td>GSAP 3.12.2</td><td>Standard (free for websites)</td><td><a href="https://greensock.com/gsap/" target="_blank">greensock.com</a></td></tr>
+          <tr><td>Google Fonts — Bricolage Grotesque</td><td>SIL Open Font License</td><td><a href="https://fonts.google.com/specimen/Bricolage+Grotesque" target="_blank">fonts.google.com</a></td></tr>
+          <tr><td>Google Fonts — Plus Jakarta Sans</td><td>SIL Open Font License</td><td><a href="https://fonts.google.com/specimen/Plus+Jakarta+Sans" target="_blank">fonts.google.com</a></td></tr>
+          <tr><td>cdnjs (CDN)</td><td>Free</td><td><a href="https://cdnjs.cloudflare.com" target="_blank">cdnjs.cloudflare.com</a></td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- ── Footer ── -->
+    <div class="doc-footer">
+      <p>FlowSync AI HTML Template — Version 1.0.0 — by Digitora (rikud)</p>
+      <p style="margin-top:4px;">Thank you for your purchase! ⭐ Please rate the item if you enjoy it.</p>
+    </div>
+
+  </main>
+</div>
+
+<script>
+  /* Highlight active nav link based on scroll position */
+  const sections = document.querySelectorAll('.doc-section');
+  const navLinks  = document.querySelectorAll('.sidebar a');
+  const observer  = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        navLinks.forEach(l => l.classList.remove('active'));
+        const active = document.querySelector(`.sidebar a[href="#${e.target.id}"]`);
+        if (active) active.classList.add('active');
+      }
+    });
+  }, { threshold: 0.2 });
+  sections.forEach(s => observer.observe(s));
+</script>
+
+</body>
+</html>
